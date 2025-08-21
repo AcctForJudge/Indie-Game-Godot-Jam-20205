@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3 uid="uid://5j7cp6blyyn3"]
+
+[ext_resource type="Texture2D" uid="uid://de47gvpljb1gb" path="res://icon.svg" id="1_a202f"]
+[ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/node_3d.gd" id="1_noarx"]
+[ext_resource type="Texture2D" uid="uid://bfkff6kt24vq4" path="res://Assets/close-up-mixture-clay-powder.jpg" id="3_okq71"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bi5fs"]
+
+[sub_resource type="Sky" id="Sky_okq71"]
+sky_material = SubResource("ProceduralSkyMaterial_bi5fs")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_okq71")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_noarx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wosnj"]
+albedo_texture = ExtResource("3_okq71")
+metallic_specular = 0.0
+uv1_triplanar = true
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_noarx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866026, 0.238418, -0.439496, 0, -0.878992, -0.476837, -0.5, -0.412953, 0.761229, -0.225189, 0.786003, -0.922794)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a0tk4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 1.58743, -0.294358)
+material_override = SubResource("StandardMaterial3D_noarx")
+mesh = SubResource("PlaneMesh_noarx")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Panel" type="Panel" parent="SubViewport"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="SubViewport/Panel"]
+texture = ExtResource("1_a202f")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34305, 2.70994)
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Ground"]
+material_override = SubResource("StandardMaterial3D_wosnj")
+use_collision = true
+size = Vector3(100, 1, 100)
