@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dji0gfeupob7v"]
+
+[ext_resource type="Texture2D" uid="uid://bfkff6kt24vq4" path="res://Assets/close-up-mixture-clay-powder.jpg" id="1_ci6au"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26yhd"]
+albedo_texture = ExtResource("1_ci6au")
+metallic_specular = 0.0
+uv1_triplanar = true
+
+[node name="Map" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+material_override = SubResource("StandardMaterial3D_26yhd")
+use_collision = true
+size = Vector3(100, 1, 100)

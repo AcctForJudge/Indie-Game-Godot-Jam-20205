@@ -1,9 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=10 format=3 uid="uid://5j7cp6blyyn3"]
 
-[ext_resource type="Texture2D" uid="uid://de47gvpljb1gb" path="res://icon.svg" id="1_a202f"]
-[ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/node_3d.gd" id="1_noarx"]
-[ext_resource type="Texture2D" uid="uid://bfkff6kt24vq4" path="res://Assets/close-up-mixture-clay-powder.jpg" id="3_okq71"]
-[ext_resource type="PackedScene" uid="uid://bwterxum3gdx" path="res://Scenes/player.tscn" id="4_wosnj"]
+[ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/node_3d.gd" id="1_wrm1d"]
+[ext_resource type="Texture2D" uid="uid://de47gvpljb1gb" path="res://icon.svg" id="2_3dryh"]
+[ext_resource type="PackedScene" uid="uid://bwterxum3gdx" path="res://Scenes/player.tscn" id="3_wowpa"]
+[ext_resource type="PackedScene" uid="uid://budkruqvfg7ip" path="res://Scenes/cafe.tscn" id="4_3dryh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bi5fs"]
 
@@ -18,16 +18,11 @@ sky = SubResource("Sky_okq71")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_noarx"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wosnj"]
-albedo_texture = ExtResource("3_okq71")
-metallic_specular = 0.0
-uv1_triplanar = true
-
-[node name="Node3D" type="Node3D"]
-script = ExtResource("1_noarx")
+[node name="Game" type="Node3D"]
+script = ExtResource("1_wrm1d")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.866026, 0.238418, -0.439496, 0, -0.878992, -0.476837, -0.5, -0.412953, 0.761229, -0.225189, 0.786003, -0.922794)
+transform = Transform3D(-0.866026, -0.260162, 0.426984, 0, 0.853969, 0.520325, -0.5, 0.450614, -0.739559, -0.225189, 0.786003, -0.922794)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -52,14 +47,12 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="SubViewport/Panel"]
-texture = ExtResource("1_a202f")
+texture = ExtResource("2_3dryh")
 
 [node name="Ground" type="Node3D" parent="."]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Ground"]
-material_override = SubResource("StandardMaterial3D_wosnj")
-use_collision = true
-size = Vector3(100, 1, 100)
-
-[node name="CharacterBody3D" parent="." instance=ExtResource("4_wosnj")]
+[node name="CharacterBody3D" parent="." instance=ExtResource("3_wowpa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.46267, 3)
+
+[node name="Cafe" parent="." instance=ExtResource("4_3dryh")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.841985, 0, 0.887455)
