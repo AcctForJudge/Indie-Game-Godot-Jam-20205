@@ -1,7 +1,21 @@
-[gd_scene load_steps=59 format=4 uid="uid://budkruqvfg7ip"]
+[gd_scene load_steps=77 format=4 uid="uid://budkruqvfg7ip"]
 
 [ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/kenney_building-kit/Models/GLB format/Textures/colormap.png" id="1_380lw"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_le2w7"]
+[ext_resource type="PackedScene" uid="uid://mjma2gyamgqw" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenBlender.glb" id="5_ro72u"]
+[ext_resource type="PackedScene" uid="uid://bfmk0tqydn5te" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCabinet.glb" id="6_xud3g"]
+[ext_resource type="PackedScene" uid="uid://dw0qryj2dpkiw" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCabinetCornerInner.glb" id="7_5fx5p"]
+[ext_resource type="PackedScene" uid="uid://bh5e034hrdytl" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCabinetCornerRound.glb" id="8_taf1o"]
+[ext_resource type="PackedScene" uid="uid://dvljp2l47pi5l" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCabinetDrawer.glb" id="9_dop33"]
+[ext_resource type="PackedScene" uid="uid://bwno0ht8bhboa" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCoffeeMachine.glb" id="14_gmmex"]
+[ext_resource type="PackedScene" uid="uid://b4x7h32are8n5" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenFridge.glb" id="15_hl25y"]
+[ext_resource type="PackedScene" uid="uid://cy1bxmfyd51ij" path="res://Assets/kenney_furniture-kit/GLTF format/lampRoundFloor.glb" id="15_quo5f"]
+[ext_resource type="PackedScene" uid="uid://bhbhfm2his5pn" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenMicrowave.glb" id="16_5gipi"]
+[ext_resource type="PackedScene" uid="uid://cbbwr5x47ncf" path="res://Assets/kenney_furniture-kit/GLTF format/lampRoundTable.glb" id="16_ryuho"]
+[ext_resource type="PackedScene" uid="uid://s3qb4mvhkso7" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenSink.glb" id="17_w0ufb"]
+[ext_resource type="PackedScene" uid="uid://dd6yy8rgo5w72" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenStove.glb" id="18_167he"]
+[ext_resource type="PackedScene" uid="uid://03s3srp67vj2" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenStoveElectric.glb" id="19_u61d1"]
+[ext_resource type="PackedScene" uid="uid://xn2h6jexpvub" path="res://Assets/kenney_furniture-kit/GLTF format/toaster.glb" id="20_183nl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1qiav"]
 resource_name = "colormap"
@@ -536,6 +550,46 @@ shadow_mesh = SubResource("ArrayMesh_p22bb")
 [sub_resource type="BoxMesh" id="BoxMesh_kqulg"]
 size = Vector3(0.05, 2, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1qy5a"]
+resource_name = "wood"
+albedo_color = Color(0.952921, 0.798667, 0.660025, 1)
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_x02o5"]
+_surfaces = [{
+"aabb": AABB(0, 0, -0.237009, 0.4293, 0.01, 0.237009),
+"format": 34896613377,
+"index_count": 612,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwAEAAIABQADAAEAAQAAAAUABgAEAAMAAwAFAAYABwACAAQAAgAHAAAABAAGAAcACAAFAAAABQAJAAYABQAIAAkACgAHAAYABgAJAAoABwALAAAAAAALAAgABwAKAAsACAAMAAkADQAKAAkACQAMAA0ACgAOAAsACgANAA4ADwAIAAsACAAPAAwACwAOAA8AEAANAAwADQARAA4ADQAQABEAEgAPAA4ADgARABIADwATAAwADAATABAADwASABMAEAAUABEAFQASABEAEQAUABUAEgAWABMAEgAVABYAFwAQABMAEAAXABQAEwAWABcAGAAVABQAFQAZABYAFQAYABkAGgAXABYAFgAZABoAFwAbABQAFAAbABgAFwAaABsAGAAcABkAGgAZABwAGAAbAB0AGgAdABsAHQAeABgAGAAeABwAGgAfAB0AHAAfABoAHgAdACAAHwAgAB0AHgAhABwAHwAcACEAIAAiAB4AHgAiACEAHwAjACAAIQAjAB8AIgAgACQAIwAkACAAIgAlACEAIwAhACUAJAAmACIAIgAmACUAIwAnACQAJQAnACMAJgAkACgAJwAoACQAJgApACUAJwAlACkAKAAqACYAJgAqACkAJwArACgAKQArACcAKgAoACwAKwAsACgAKgAtACkAKwApAC0ALAAuACoAKgAuAC0AKwAvACwALQAvACsAMAAuACwALgAxAC0ALgAwADEALQAxADIAMgAvAC0ALwAzACwALwAyADMALAAzADAAMgA0ADMAMAAzADQAMgAxADUAMAA1ADEANQA2ADIAMgA2ADQAMAA3ADUANAA3ADAANgA1ADgANwA4ADUAOQA3ADQANwA5ADgANgA6ADQANAA6ADkANgA7ADoAOAA7ADYAOQA6ADwAOwA8ADoAPQA7ADgAOwA9ADwAOAA+AD0AOQA+ADgAPAA/ADkAOQA/AD4APwA8AEAAPQBAADwAQQA9AD4APQBBAEAAPgBCAEEAPwBCAD4AQABDAD8APwBDAEIAQwBAAEQAQQBEAEAARQBBAEIAQQBFAEQAQgBGAEUAQwBGAEIARABHAEMAQwBHAEYARwBEAEgARQBIAEQASQBFAEYARQBJAEgARgBKAEkARwBKAEYASQBLAEgASABMAEcARwBMAEoATABIAEsATQBJAEoASQBNAEsATABOAEoASgBOAE0ATABPAE4ASwBPAEwAUABNAE4ATQBRAEsATQBQAFEASwBRAFIAUgBPAEsATwBTAE4ATwBSAFMATgBTAFAAVABSAFEAUgBVAFMAUgBUAFUAVgBQAFMAUwBVAFYAUABXAFEAUQBXAFQAUABWAFcAVABYAFUAWQBWAFUAVQBYAFkAVgBaAFcAVgBZAFoAWwBUAFcAVABbAFgAVwBaAFsAXABZAFgAWQBdAFoAWQBcAF0AXgBbAFoAWgBdAF4AWwBfAFgAWABfAFwAWwBeAF8AXABgAF0AYQBeAF0AXQBgAGEAXgBiAF8AXgBhAGIAYwBcAF8AXABjAGAAXwBiAGMAZABhAGAAZQBjAGIAYQBmAGIAYgBmAGUAYQBkAGYAYwBlAGcAYwBnAGAAZwBlAGYAYABnAGQAZgBkAGcA"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 104,
+"vertex_data": PackedByteArray("NAAAALUlAAAAAAAAXisAAAAAAACg1AAAAAD//14rAAAAAP//oNQAADQA//+1JQAANAD//0naAAA0AAAASdoAANAA//8kIAAA0AD//9rfAADQAAAA2t8AANAAAAAkIAAA0gH//znlAADSAQAAOeUAANIBAADFGgAA0gH//8UaAAA1AwAAT+oAADUDAACvFQAANQP//68VAAA1A///T+oAAPIEAAD3EAAA8gT///cQAADyBP//B+8AAPIEAAAH7wAAAwf//7MMAAADB///S/MAAAMHAABL8wAAAwcAALMMAABeCf//CPcAAF4JAAD2CAAAXgn///YIAABeCQAACPcAAPgLAADPBQAA+Av//y/6AAD4C///zwUAAPgLAAAv+gAAxw4AAE0DAADHDv//sfwAAMcO//9NAwAAxw4AALH8AAC+EQAAegEAAL4R//+E/gAAvhH//3oBAAC+EQAAhP4AANEUAABeAAAA0RT//6D/AADRFP//XgAAANEUAACg/wAA8Rf//wAAAADxF/////8AAPEXAAD//wAA8RcAAAAAAAAN6AAAAAAAAA3o/////wAADegAAP//AAAN6P//AAAAAC3r//+g/wAALev//14AAAAt6wAAXgAAAC3rAACg/wAAQO4AAHoBAABA7gAAhP4AAEDu//+E/gAAQO7//3oBAAA38QAATQMAADfxAACx/AAAN/H//7H8AAA38f//TQMAAAb0AADPBQAABvQAAC/6AAAG9P//L/oAAAb0///PBQAAoPYAAPYIAACg9gAACPcAAKD2//8I9wAA+/gAALMMAACg9v//9ggAAPv4AABL8wAA+/j//0vzAAD7+P//swwAAAz7AAAH7wAADPsAAPcQAAAM+///9xAAAAz7//8H7wAAyfz//68VAADJ/P//T+oAAMn8AABP6gAAyfwAAK8VAAAs/v//OeUAACz+AAA55QAALP4AAMUaAAAs/v//xRoAAC7/AADa3wAALv8AACQgAAAu////JCAAAC7////a3wAAyv8AALUlAADK////tSUAAMr///9J2gAAyv8AAEnaAAD/////XisAAP//AACg1AAA/////6DUAAD//wAAXisAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_kqulg"]
+resource_name = "rugDoormat_Mesh rugDoormat"
+_surfaces = [{
+"aabb": AABB(0, 0, -0.237009, 0.4293, 0.01, 0.237009),
+"attribute_data": PackedByteArray("5X8dFf9/SRj/fxN35X8+epd/ABKXf1x9Fn/+DhZ/XoBkfiQMZH43g4Z9gAmGfdyFfXwdB318P4hQewQFUHtXigN6QAMDehuMm3jZAZt4g40gd9MAIHeIjpZ1NQCWdSePBnQAAAZ0XI/4CwAA+Atcj2gKNQBoCieP3wjTAN8IiI5jB9kBYweDjfwFQAP8BRuMrwQEBa8EV4qBAx0HgQM/iHkCgAl5AtyFmgEkDJoBN4PpAP4O6QBegGgAABJoAFx9GgAdFRoAPnoAAEkYAAATdxmAPnr/fxN3/39JGBmAHRVngFx9Z4AAEuiAXoDogP4OmoE3g5qBJAx4gtyFeIKACYGDP4iBgx0HroRXiq6EBAX7hRuM+4VAA2OHg41jh9kB3oiIjt6I0wBoiiePaIo1APiLXI/4iwAABvRcjwb0AACW9SePlvU1AB/3iI4f99MAm/iDjZv42QEC+huMAvpAA0/7V4pP+wQFffw/iH38HQeF/dyFhf2ACWT+N4Nk/iQMFf9egBX//g6W/1x9lv8AEuT/Pnrk/x0V//8Td///SRhQlFyPv5Jcj7+SUIlQlFCJsbpcj/iLXI/4i1CJsbpQicKzXI8xslyPMbJQicKzUIm2o1yPJaJcjyWiUIm2o1CJEJNcj3+RXI9/kVCJEJNQiRqCXI+JgFyPiYBQiRqCUIkfcVyPjm9cj45vUIkfcVCJaGBcj9deXI/XXlCJaGBQiT9QUIk/UFyPrk5cj65OUInqQFCJ6kBcj1k/XI9ZP1CJrTJQia0yXI8dMVyPHTFQicclUInHJVyPNiRcjzYkUIlvGlCJbxpcj94YXI/eGFCJ1xBcj0YPXI9GD1CJ1xBQiQZ0UIkGdFyP+Atcj/gLUIn/cFyPbm9cj25vUIn/cFCJlmlQiZZpXI8FaFyPBWhQiZRiUImUYlyPA2FcjwNhUIkVXFCJFVxcj4RaXI+EWlCJN1ZQiTdWXI+nVFyPp1RQiRRRUIkUUVyPg09cj4NPUIkxS1CJwkxQicJMXI8xS1yPw0dQiVNJUIlTSVyPw0dcj0dFUInYRlCJ2EZcj0dFXI/JQ1CJWkVQiVpFXI/JQ1yPUENQieFEUInhRFyPUENcj91DUIluRVCJbkVcj91DXI9NRVCJBnRQiQZ0XI9NRVyPDXRQiZ51UImedVyPDXRcj891UIlgd1CJYHdcj891XI+6d1CJSnlQiUp5XI+6d1yPxXlQiVZ7UIlWe1yPxXlcj+l7UIl6fVCJen1cj+l7XI8bflCJrH9Qiax/XI8bflyP44FQieOBXI9SgFyPUoBQiRWEUIkVhFyPhIJcj4SCUIk5hlCJOYZcj6iEXI+ohFCJRIhQiUSIXI+0hlyPtIZQiS+KUIkvilyPnohcj56IUInxi1yPYIpcj2CKUInxi1CJBvRQiQb0XI/4i1yP+ItQiVf1UIlX9VyPxvNcj8bzUInp9FyPWfNcj1nzUInp9FCJf/Jcj+7wXI/u8FCJf/JQiSPuXI+S7FyPkuxQiSPuUInn51yPVuZcj1bmUInn51CJ6N9cj1feXI9X3lCJ6N9QiUjWXI+31FyPt9RQiUjWUIkyy1yPoclcj6HJUIkyy1CJ1b5cj0S9XI9EvVCJ1b5QiWmxXI/Yr1yP2K9QiWmxUIkoo1yPl6Fcj5ehUIkoo1CJ"),
+"format": 34896613399,
+"index_count": 612,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAwAEAAAAAwAFAAQABQAGAAQABQAHAAYABwAIAAYABwAJAAgACQAKAAgACQALAAoACwAMAAoACwANAAwADQAOAAwADQAPAA4ADwAQAA4ADwARABAAEQASABAAEQATABIAEwAUABIAEwAVABQAFQAWABQAFQAXABYAFwAYABYAFwAZABgAGQAaABgAGQAbABoAGwAcABoAGwAdABwAHQAeABwAHQAfAB4AHwAgAB4AHwAhACAAIQAiACAAIQAjACIAIwAkACIAIwAlACQAJQAmACQAJQAnACYAJwAoACYAJwApACgAKQAqACgAKQArACoAKwAsACoAKwAtACwALQAuACwALQAvAC4ALwAwAC4ALwAxADAAMQAyADAAMQAzADIANAA1ADYANgA3ADQANwA4ADQANwA5ADgAOQA6ADgAOQA7ADoAOwA8ADoAOwA9ADwAPQA+ADwAPQA/AD4APwBAAD4APwBBAEAAQQBCAEAAQQBDAEIAQwBEAEIAQwBFAEQARQBGAEQARQBHAEYARwBIAEYARwBJAEgASQBKAEgASQBLAEoASwBMAEoASwBNAEwATQBOAEwATQBPAE4ATwBQAE4ATwBRAFAAUQBSAFAAUQBTAFIAUwBUAFIAUwBVAFQAVQBWAFQAVQBXAFYAVwBYAFYAVwBZAFgAWQBaAFgAWQBbAFoAWwBcAFoAWwBdAFwAXQBeAFwAXQBfAF4AXwBgAF4AXwBhAGAAYQBiAGAAYQBjAGIAYwBkAGIAYwBlAGQAZQBmAGQAZQBnAGYAaABpAGoAagBrAGgAbABtAG4AbgBvAGwAcABxAHIAcgBzAHAAdAB1AHYAdgB3AHQAeAB5AHoAegB7AHgAfAB9AH4AfgB/AHwAgACBAIIAggCDAIAAhACFAIYAhgCHAIQAiACJAIoAigCLAIgAjACNAI4AjgCPAIwAkACRAJIAkgCTAJAAlACVAJYAlgCXAJQAmACZAJoAmgCbAJgAnACdAJ4AngCfAJwAoAChAKIAogCjAKAApAClAKYApgCnAKQAqACpAKoAqgCrAKgArACtAK4ArgCvAKwAsACxALIAsgCzALAAtAC1ALYAtgC3ALQAuAC5ALoAugC7ALgAvAC9AL4AvgC/ALwAwADBAMIAwgDDAMAAxADFAMYAxgDHAMQAyADJAMoAygDLAMgAzADNAM4AzgDPAMwA0ADRANIA0gDTANAA1ADVANYA1gDXANQA2ADZANoA2gDbANgA3ADdAN4A3gDfANwA4ADhAOIA4gDjAOAA5ADlAOYA5gDnAOQA6ADpAOoA6gDrAOgA7ADtAO4A7gDvAOwA8ADxAPIA8gDzAPAA9AD1APYA9gD3APQA+AD5APoA+gD7APgA/AD9AP4A/gD/APwAAAEBAQIBAgEDAQABBAEFAQYBBgEHAQQBCAEJAQoBCgELAQgBDAENAQ4BDgEPAQwBEAERARIBEgETARABFAEVARYBFgEXARQBGAEZARoBGgEbARgBHAEdAR4BHgEfARwBIAEhASIBIgEjASABJAElASYBJgEnASQBKAEpASoBKgErASgBLAEtAS4BLgEvASwBMAExATIBMgEzATABNAE1ATYBNgE3ATQB"),
+"material": SubResource("StandardMaterial3D_1qy5a"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(33.8032, 16.6621, 0, 0),
+"vertex_count": 312,
+"vertex_data": PackedByteArray("NAAAALUl//8AAAAAXiv//wAAAACg1P//NAAAAEna///QAAAAJCD//9AAAADa3///0gEAAMUa///SAQAAOeX//zUDAACvFf//NQMAAE/q///yBAAA9xD///IEAAAH7///AwcAALMM//8DBwAAS/P//14JAAD2CP//XgkAAAj3///4CwAAzwX///gLAAAv+v//xw4AAE0D///HDgAAsfz//74RAAB6Af//vhEAAIT+///RFAAAXgD//9EUAACg////8RcAAAAA///xFwAA/////w3oAAAAAP//DegAAP////8t6wAAXgD//y3rAACg////QO4AAHoB//9A7gAAhP7//zfxAABNA///N/EAALH8//8G9AAAzwX//wb0AAAv+v//oPYAAPYI//+g9gAACPf///v4AACzDP//+/gAAEvz//8M+wAA9xD//wz7AAAH7///yfwAAK8V///J/AAAT+r//yz+AADFGv//LP4AADnl//8u/wAAJCD//y7/AADa3///yv8AALUl///K/wAASdr/////AABeK/////8AAKDU//80AP//Sdr/vwAA//+g1P+/AAD//14r/780AP//tSX/v9AA///a3/+/0AD//yQg/7/SAf//OeX/v9IB///FGv+/NQP//0/q/781A///rxX/v/IE//8H7/+/8gT///cQ/78DB///S/P/vwMH//+zDP+/Xgn//wj3/79eCf//9gj/v/gL//8v+v+/+Av//88F/7/HDv//sfz/v8cO//9NA/+/vhH//4T+/7++Ef//egH/v9EU//+g//+/0RT//14A/7/xF///////v/EX//8AAP+/Dej//////78N6P//AAD/vy3r//+g//+/Lev//14A/79A7v//hP7/v0Du//96Af+/N/H//7H8/7838f//TQP/vwb0//8v+v+/BvT//88F/7+g9v//CPf/v6D2///2CP+/+/j//0vz/7/7+P//swz/vwz7//8H7/+/DPv///cQ/7/J/P//T+r/v8n8//+vFf+/LP7//znl/78s/v//xRr/vy7////a3/+/Lv///yQg/7/K////Sdr/v8r///+1Jf+//////6DU/7//////Xiv/v///AACg1FS9yv8AAEnaqbrK////Sdqpuv////+g1FS9//8AAF4r/7///wAAoNT/v/////+g1P+//////14r/7/K/wAAtSVUxf//AABeK6nC/////14rqcLK////tSVUxS7/AAAkIKnKyv8AALUlVMXK////tSVUxS7///8kIKnKLP4AAMUa/88u/wAAJCCpyi7///8kIKnKLP7//8Ua/8/J/AAArxVU1Sz+AADFGv/PLP7//8Ua/8/J/P//rxVU1Qz7AAD3EKnayfwAAK8VVNXJ/P//rxVU1Qz7///3EKna+/gAALMM/98M+wAA9xCp2gz7///3EKna+/j//7MM/9+g9v//9ghU5aD2AAD2CFTl+/gAALMM/9/7+P//swz/3wb0///PBanqBvQAAM8Fqeqg9gAA9ghU5aD2///2CFTlN/H//00D/+838QAATQP/7wb0AADPBanqBvT//88FqepA7v//egFU9UDuAAB6AVT1N/EAAE0D/+838f//TQP/7y3r//9eAKn6LesAAF4AqfpA7gAAegFU9UDu//96AVT1DegAAAAAVP0t6wAAXgCp+i3r//9eAKn6Dej//wAAVP3xF///AAD///EXAAAAAP//DegAAAAA//8N6P//AAD//9EUAABeAKn68RcAAAAAVP3xF///AABU/dEU//9eAKn6vhH//3oBVPW+EQAAegFU9dEUAABeAKn60RT//14AqfrHDv//TQP/78cOAABNA//vvhEAAHoBVPW+Ef//egFU9fgL///PBanq+AsAAM8FqerHDgAATQP/78cO//9NA//vXgn///YIVOVeCQAA9ghU5fgLAADPBanq+Av//88FqeoDB///swz/3wMHAACzDP/fXgkAAPYIVOVeCf//9ghU5QMH//+zDP/f8gT///cQqdryBAAA9xCp2gMHAACzDP/f8gT///cQqdo1A///rxVU1TUDAACvFVTV8gQAAPcQqdo1A///rxVU1dIB///FGv/P0gEAAMUa/881AwAArxVU1dIB///FGv/P0AD//yQgqcrQAAAAJCCpytIBAADFGv/P0AD//yQgqco0AP//tSVUxTQAAAC1JVTF0AAAACQgqco0AP//tSVUxQAA//9eK6nCAAAAAF4rqcI0AAAAtSVUxQAA//9eK/+/AAD//6DU/78AAAAAoNT/vwAAAABeK/+/AAD//6DUVL00AP//SdqpujQAAABJ2qm6AAAAAKDUVL00AP//SdqputAA///a31S10AAAANrfVLU0AAAASdqputAA///a31S10gH//znl/6/SAQAAOeX/r9AAAADa31S10gH//znl/681A///T+qqqjUDAABP6qqq0gEAADnl/681A///T+qqqvIE//8H71Sl8gQAAAfvVKU1AwAAT+qqqvIE//8H71SlAwf//0vz/58DBwAAS/P/n/IEAAAH71SlXgn//wj3qppeCQAACPeqmgMHAABL8/+fAwf//0vz/5/4C///L/pUlfgLAAAv+lSVXgkAAAj3qppeCf//CPeqmscO//+x/P+Pxw4AALH8/4/4CwAAL/pUlfgL//8v+lSVvhH//4T+qoq+EQAAhP6qiscOAACx/P+Pxw7//7H8/4/RFP//oP9UhdEUAACg/1SFvhEAAIT+qoq+Ef//hP6qivEXAAD//6qC0RQAAKD/VIXRFP//oP9UhfEX/////6qCDej/////AIAN6AAA//8AgPEXAAD//wCA8Rf/////AIAt6///oP9UhS3rAACg/1SFDegAAP//qoIN6P////+qgkDuAACE/qqKLesAAKD/VIUt6///oP9UhUDu//+E/qqKN/EAALH8/49A7gAAhP6qikDu//+E/qqKN/H//7H8/48G9AAAL/pUlTfxAACx/P+PN/H//7H8/48G9P//L/pUlaD2AAAI96qaBvQAAC/6VJUG9P//L/pUlaD2//8I96qa+/gAAEvz/5+g9gAACPeqmqD2//8I96qa+/j//0vz/58M+wAAB+9Upfv4AABL8/+f+/j//0vz/58M+///B+9Upcn8AABP6qqqDPsAAAfvVKUM+///B+9Upcn8//9P6qqqLP4AADnl/6/J/AAAT+qqqsn8//9P6qqqLP7//znl/68u/wAA2t9UtSz+AAA55f+vLP7//znl/68u////2t9Utcr/AABJ2qm6Lv8AANrfVLUu////2t9Utcr///9J2qm6/3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/7//n/+//9//v//f/7//3/+//9//v//f/7//3/+//9//v//f/7//3/+//9//v//f/7//3////9//v//f////3////9//v//f////3/+//9//v//f////3/+//9/////f////3////9//v//f////3/+//9//v//f////3////9//v//f/7//3/+//9//v//f////3////9/////f////3////9//v//f/7//3/+//9//v//f/7//3////9//v//f/7//3/+//9//f8AgP7//3//fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_x02o5")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_quo5f"]
+size = Vector3(0.66095, 0.50293, 7.44235)
+
 [node name="Cafe" type="Node3D"]
 
 [node name="Walls" type="Node3D" parent="."]
@@ -853,3 +907,120 @@ mesh = SubResource("BoxMesh_kqulg")
 
 [node name="Door" parent="." instance=ExtResource("2_le2w7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.00667, 0, -0.445079)
+
+[node name="rugDoormat" type="MeshInstance3D" parent="."]
+transform = Transform3D(-8.74228e-08, 0, -2, 0, 1, 0, 2, 0, -8.74228e-08, 2.3, 0.07, -0.4)
+mesh = SubResource("ArrayMesh_kqulg")
+skeleton = NodePath("")
+
+[node name="kitchen" type="Node3D" parent="."]
+
+[node name="kitchenFridge" parent="kitchen" instance=ExtResource("15_hl25y")]
+transform = Transform3D(0.0188144, 0, 1.99991, 0, 2, 0, -1.99991, 0, 0.0188144, -6.1, 0.0153513, -3.01102)
+
+[node name="kitchenFridge2" parent="kitchen" instance=ExtResource("15_hl25y")]
+transform = Transform3D(0.0188144, 0, 1.99991, 0, 2, 0, -1.99991, 0, 0.0188144, -6.1, 0.0153513, -2.13474)
+
+[node name="kitchenCabinetCornerRound" parent="kitchen" instance=ExtResource("8_taf1o")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.14079, 0.015, 3.65032)
+
+[node name="kitchenSink" parent="kitchen" instance=ExtResource("17_w0ufb")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.1, 0.0153513, -1.44016)
+
+[node name="kitchenSink2" parent="kitchen" instance=ExtResource("17_w0ufb")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.1, 0.0153513, -0.79759)
+
+[node name="kitchenStove" parent="kitchen" instance=ExtResource("18_167he")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.1119, 0.015, 0.453842)
+
+[node name="kitchenStoveElectric" parent="kitchen" instance=ExtResource("19_u61d1")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.105, 0.015, -0.154024)
+
+[node name="kitchenCabinet" parent="kitchen" instance=ExtResource("6_xud3g")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.11668, 0.015, 1.08736)
+
+[node name="kitchenCabinet2" parent="kitchen" instance=ExtResource("6_xud3g")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.12271, 0.015, 1.7281)
+
+[node name="kitchenCabinet3" parent="kitchen" instance=ExtResource("6_xud3g")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.12862, 0.015, 2.35703)
+
+[node name="kitchenCabinet4" parent="kitchen" instance=ExtResource("6_xud3g")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.13445, 0.015, 2.97649)
+
+[node name="toaster" parent="kitchen" instance=ExtResource("20_183nl")]
+transform = Transform3D(-1.5, 0, -1.31134e-07, 0, 1.5, 0, 1.31134e-07, 0, -1.5, -6.36492, 0.670544, 0.934113)
+
+[node name="toaster2" parent="kitchen" instance=ExtResource("20_183nl")]
+transform = Transform3D(-1.5, 0, -1.31134e-07, 0, 1.5, 0, 1.31134e-07, 0, -1.5, -6.36492, 0.670544, 0.655147)
+
+[node name="kitchenMicrowave" parent="kitchen" instance=ExtResource("16_5gipi")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.30869, 0.670544, 1.61047)
+
+[node name="kitchenCoffeeMachine" parent="kitchen" instance=ExtResource("14_gmmex")]
+transform = Transform3D(0.0188144, 0, 1.99991, 0, 2, 0, -1.99991, 0, 0.0188144, -6.36492, 0.651615, 2.2174)
+
+[node name="kitchenCoffeeMachine2" parent="kitchen" instance=ExtResource("14_gmmex")]
+transform = Transform3D(0.0188144, 0, 1.99991, 0, 2, 0, -1.99991, 0, 0.0188144, -6.36492, 0.651615, 2.66944)
+
+[node name="kitchenCoffeeMachine3" parent="kitchen" instance=ExtResource("14_gmmex")]
+transform = Transform3D(0.0188144, 0, 1.99991, 0, 2, 0, -1.99991, 0, 0.0188144, -6.36492, 0.651615, 3.09417)
+
+[node name="kitchenBlender" parent="kitchen" instance=ExtResource("5_ro72u")]
+transform = Transform3D(0.0141108, 0, 1.49993, 0, 1.5, 0, -1.49993, 0, 0.0141108, -6.36492, 0.670544, 3.33933)
+
+[node name="kitchenCabinetCornerInner" parent="kitchen" instance=ExtResource("7_5fx5p")]
+transform = Transform3D(-6.55671e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.55671e-08, -4.395, 0, 3.119)
+
+[node name="kitchenCabinetDrawer" parent="kitchen" instance=ExtResource("9_dop33")]
+transform = Transform3D(-6.11959e-07, 0, -1.5, 0, 1.5, 0, 14, 0, -6.55671e-08, -4.38, 0, -2.778)
+
+[node name="kitchenCabinetCornerRound2" parent="kitchen" instance=ExtResource("8_taf1o")]
+transform = Transform3D(-6.55671e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.55671e-08, -4.38, 0, -3.41953)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.10509, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="kitchen/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0658264, 0.248535, 0.322739)
+shape = SubResource("BoxShape3D_quo5f")
+
+[node name="lights" type="Node3D" parent="."]
+
+[node name="lampRoundFloor" parent="lights" instance=ExtResource("15_quo5f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5905, 0.287331, -0.111403)
+
+[node name="lampRoundTable" parent="lights" instance=ExtResource("16_ryuho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="lights/lampRoundTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+omni_shadow_mode = 0
+
+[node name="lampRoundTable2" parent="lights" instance=ExtResource("16_ryuho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, 1.5)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="lights/lampRoundTable2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+omni_shadow_mode = 0
+
+[node name="lampRoundTable3" parent="lights" instance=ExtResource("16_ryuho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, 3)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="lights/lampRoundTable3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+omni_shadow_mode = 0
+
+[node name="lampRoundTable4" parent="lights" instance=ExtResource("16_ryuho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, -1.5)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="lights/lampRoundTable4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+omni_shadow_mode = 0
+
+[node name="lampRoundTable5" parent="lights" instance=ExtResource("16_ryuho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, -3)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="lights/lampRoundTable5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+omni_shadow_mode = 0

@@ -28,7 +28,7 @@ uv1_triplanar = true
 script = ExtResource("1_wrm1d")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.866026, -0.260162, 0.426984, 0, 0.853969, 0.520325, -0.5, 0.450614, -0.739559, -0.225189, 0.786003, -0.922794)
+transform = Transform3D(-0.866026, -0.19935, 0.45854, 3.72529e-09, 0.917081, 0.398702, -0.5, 0.345285, -0.794216, -0.225189, 0.786003, -0.922794)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
