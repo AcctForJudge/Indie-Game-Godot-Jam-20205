@@ -23,6 +23,7 @@ var move_speed : float = 0.0
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var interacter: RayCast3D = $Head/Camera3D/RayCast3D
+@onready var interact_ui: CanvasLayer = $CanvasLayer
 
 func _ready() -> void:
 	look_rotation.y = rotation.y
@@ -64,7 +65,15 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, move_speed)
 		velocity.z = move_toward(velocity.z, 0, move_speed)
-		
+	interact_ui.hide()
+	if interacter.is_colliding():
+		var object = interacter.get_collider()
+		if object.has_method("interact"):
+			interact_ui.show()
+			if Input.is_action_just_pressed("interact"):
+				object.interact()
+		else:
+			interact_ui.hide()
 	# Use velocity to actually move
 	move_and_slide()
 
