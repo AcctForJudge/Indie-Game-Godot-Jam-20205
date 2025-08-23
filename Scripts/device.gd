@@ -21,4 +21,5 @@ func interact():
 	if !captured:
 		npc_owner._interact()
 		captured = true
-		print("interacted")
+		player.is_holding = true
+		player.device = self

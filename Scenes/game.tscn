@@ -1,4 +1,4 @@
-[gd_scene load_steps=90 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=91 format=4 uid="uid://5j7cp6blyyn3"]
 
 [ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/node_3d.gd" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://de47gvpljb1gb" path="res://icon.svg" id="2_3dryh"]
@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://dvljp2l47pi5l" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCabinetDrawer.glb" id="17_d3cha"]
 [ext_resource type="PackedScene" uid="uid://cy1bxmfyd51ij" path="res://Assets/kenney_furniture-kit/GLTF format/lampRoundFloor.glb" id="18_i26dy"]
 [ext_resource type="PackedScene" uid="uid://cbbwr5x47ncf" path="res://Assets/kenney_furniture-kit/GLTF format/lampRoundTable.glb" id="19_lmoi6"]
+[ext_resource type="PackedScene" uid="uid://cn5t478yhuv2r" path="res://Scenes/police.tscn" id="23_mg4q0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bi5fs"]
 
@@ -655,7 +656,7 @@ texture = ExtResource("2_3dryh")
 [node name="Ground" type="Node3D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("3_wowpa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.46267, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.7357, 1.08672, 46.2529)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavigationMesh_wowpa")
@@ -1111,3 +1112,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.931485, 0, 0)
 transform = Transform3D(-0.103852, 0, 0.994593, 0, 1, 0, -0.994593, 0, -0.103852, -2.76583, 0, 0)
 npc_owner = NodePath("../NPC")
 player = NodePath("../../../Player")
+
+[node name="Police" parent="." node_paths=PackedStringArray("player") instance=ExtResource("23_mg4q0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5807, 0.964934, 42.382)
+player = NodePath("../Player")

@@ -12,14 +12,15 @@ extends CharacterBody3D
 @export var base_speed : float = 7.0
 ## Speed of jump.
 @export var jump_velocity : float = 3.5
-## How fast do we run?
-@export var sprint_speed : float = 10.0
+
 
 var mouse_captured : bool = false
 var look_rotation : Vector2
-var move_speed : float = 0.0
 var time: float = 0.0
 var item: Device
+var is_holding := false
+var can_move := false
+var device: Device
 
 const bobf := 2
 const boba := 0.1
@@ -50,24 +51,24 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
 
-	if Input.is_action_pressed("sprint"):
-		move_speed = sprint_speed
-	else:
-		move_speed = base_speed
+	if can_move:
+		handle_interactions()
 
-	var input_dir := Input.get_vector("left","right","forward","backward")
-	var move_dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if move_dir:
-		velocity.x = move_dir.x * move_speed
-		velocity.z = move_dir.z * move_speed
+		if Input.is_action_pressed("jump") and is_on_floor():
+			velocity.y = jump_velocity
+
+		var input_dir := Input.get_vector("left","right","forward","backward")
+		var move_dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		if move_dir:
+			velocity.x = move_dir.x * base_speed
+			velocity.z = move_dir.z * base_speed
+		else:
+			velocity.x = move_toward(velocity.x, 0, base_speed)
+			velocity.z = move_toward(velocity.z, 0, base_speed)
 	else:
-		velocity.x = move_toward(velocity.x, 0, move_speed)
-		velocity.z = move_toward(velocity.z, 0, move_speed)
-		
-	handle_interactions()
+		velocity.x = move_toward(velocity.x, 0, base_speed)
+		velocity.z = move_toward(velocity.z, 0, base_speed)
 	cam.transform.origin = bob_head(time)
 	move_and_slide()
 
@@ -83,19 +84,23 @@ func handle_interactions() -> void:
 	interact_ui.hide()
 	if interacter.is_colliding():
 		var object = interacter.get_collider()
-		if object.has_method("interact"):
-			interact_ui.show()
-			if object is Device:
-				if !object.captured:
+		if object != null:
+			if object.has_method("interact"):
+				interact_ui.show()
+				if object is Device:
+					if !object.captured:
+						if Input.is_action_just_pressed("interact"):
+							object.interact()
+					else:
+						interact_ui.hide()
+				elif object is Door:
 					if Input.is_action_just_pressed("interact"):
 						object.interact()
-				else:
-					interact_ui.hide()
-			elif object is Door:
-				if Input.is_action_just_pressed("interact"):
-					object.interact()
-		else:
-			interact_ui.hide()
+				elif object is Police:
+					if Input.is_action_just_pressed("interact"):
+						object.interact()
+			else:
+				interact_ui.hide()
 			
 			
 ## Rotate us to look around.
