@@ -8,3 +8,6 @@ func _ready():
 
 	# Retrieve the texture and set it to the viewport quad.
 	mesh_instance_3d.material_override.albedo_texture = viewport.get_texture()
+	
+	for child in $NPCS.get_children():
+		child.get_child(0).player = $Player

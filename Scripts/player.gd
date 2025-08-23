@@ -1,8 +1,8 @@
 # ProtoController v1.0 by Brackeys
 # CC0 License
 # Intended for rapid prototyping of first-person games.
-# Happy prototyping!
-
+# Happy prototyping
+class_name Player
 extends CharacterBody3D
 
 @export_group("Speeds")
@@ -18,45 +18,46 @@ extends CharacterBody3D
 var mouse_captured : bool = false
 var look_rotation : Vector2
 var move_speed : float = 0.0
+var time: float = 0.0
+var item: Device
+
+const bobf := 2
+const boba := 0.1
 
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var interacter: RayCast3D = $Head/Camera3D/RayCast3D
 @onready var interact_ui: CanvasLayer = $CanvasLayer
+@onready var cam: Camera3D = $Head/Camera3D
+@onready var device_position: Marker3D = $"Device Position"
 
 func _ready() -> void:
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Mouse capturing
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		capture_mouse()
 	if Input.is_key_pressed(KEY_ESCAPE):
 		release_mouse()
 	
-	# Look around
 	if mouse_captured and event is InputEventMouseMotion:
 		rotate_look(event.relative)
 
 func _physics_process(delta: float) -> void:
-	
-	# Apply gravity to velocity
+	time += delta * velocity.length() * float(is_on_floor())
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Apply jumping
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
 
-	# Modify speed based on sprinting
 	if Input.is_action_pressed("sprint"):
 		move_speed = sprint_speed
 	else:
 		move_speed = base_speed
 
-	# Apply desired movement to velocity
 	var input_dir := Input.get_vector("left","right","forward","backward")
 	var move_dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if move_dir:
@@ -65,19 +66,38 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, move_speed)
 		velocity.z = move_toward(velocity.z, 0, move_speed)
+		
+	handle_interactions()
+	cam.transform.origin = bob_head(time)
+	move_and_slide()
+
+## Bobbing animation when moving
+func bob_head(time: float) -> Vector3:
+	var pos := Vector3.ZERO
+	pos.x = cos(time * bobf / 2) * boba
+	pos.y = sin(time * bobf) * boba
+	return pos
+	
+## interaction handler
+func handle_interactions() -> void:
 	interact_ui.hide()
 	if interacter.is_colliding():
 		var object = interacter.get_collider()
 		if object.has_method("interact"):
 			interact_ui.show()
-			if Input.is_action_just_pressed("interact"):
-				object.interact()
+			if object is Device:
+				if !object.captured:
+					if Input.is_action_just_pressed("interact"):
+						object.interact()
+				else:
+					interact_ui.hide()
+			elif object is Door:
+				if Input.is_action_just_pressed("interact"):
+					object.interact()
 		else:
 			interact_ui.hide()
-	# Use velocity to actually move
-	move_and_slide()
-
-
+			
+			
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).
 ## Modifies look_rotation based on rot_input, then resets basis and rotates by look_rotation.
@@ -99,3 +119,7 @@ func capture_mouse():
 func release_mouse():
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	mouse_captured = false
+
+
+func get_device() -> Marker3D:
+	return device_position

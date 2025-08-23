@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://cn5t478yhuv2r"]
+
+[ext_resource type="Script" uid="uid://dcv8cqnwg6re1" path="res://Scripts/police.gd" id="1_kjctq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2ppj"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kjctq"]
+material = SubResource("StandardMaterial3D_i2ppj")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b50pw"]
+
+[node name="Police" type="CharacterBody3D"]
+script = ExtResource("1_kjctq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_kjctq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_b50pw")
