@@ -27,6 +27,7 @@ func _ready():
 	# Retrieve the texture and set it to the viewport quad.
 	surface.material_override.albedo_texture = viewport.get_texture()
 	show_sprite.start(randi() % 15 + 5)
+	printt(self, is_ddg)
 	
 func _physics_process(delta: float) -> void:
 	if captured:

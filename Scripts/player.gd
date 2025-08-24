@@ -87,17 +87,20 @@ func handle_interactions() -> void:
 		var object = interacter.get_collider()
 		if object != null:
 			if object.has_method("interact"):
-				interact_ui.show()
 				if object is Device:
 					if !object.captured:
+						interact_ui.show()
 						if Input.is_action_just_pressed("interact"):
 							object.interact()
 					else:
 						interact_ui.hide()
 				elif object is Door:
-					if Input.is_action_just_pressed("interact"):
-						object.interact()
+					if !is_holding:
+						interact_ui.show()
+						if Input.is_action_just_pressed("interact"):
+							object.interact()
 				elif object is Police:
+					interact_ui.show()
 					if Input.is_action_just_pressed("interact"):
 						object.interact()
 			else:
