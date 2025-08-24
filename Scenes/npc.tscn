@@ -5,13 +5,13 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acqhf"]
 albedo_color = Color(1, 1, 0, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_xxsvc"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_acqhf"]
+resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_acqhf")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_acqhf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxsvc"]
-radius = 0.692935
 
 [node name="NPC" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent", "mesh")]
 script = ExtResource("1_acqhf")
@@ -19,7 +19,7 @@ nav_agent = NodePath("NavigationAgent3D")
 mesh = NodePath("MeshInstance3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_xxsvc")
+mesh = SubResource("CapsuleMesh_acqhf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_acqhf")
@@ -31,7 +31,7 @@ one_shot = true
 
 [node name="Area3D" type="Area3D" parent="."]
 collision_layer = 0
-collision_mask = 6
+collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("CapsuleShape3D_xxsvc")

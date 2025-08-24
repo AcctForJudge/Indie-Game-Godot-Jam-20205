@@ -5,14 +5,14 @@ extends CharacterBody3D
 @export var player: Player
 @export var nav_agent: NavigationAgent3D
 @export var mesh: MeshInstance3D
-@onready var shock: Timer = $shock
 # vars
 var is_angry := false
 var speed := 10.0
-
 # consts
 
 # onreadys
+@onready var shock: Timer = $shock
+@onready var material_override: StandardMaterial3D = StandardMaterial3D.new()
 
 
 func _process(delta: float) -> void:
@@ -25,12 +25,14 @@ func _process(delta: float) -> void:
 	
 func _interact() -> void:
 	shock.start()
-	mesh.mesh.surface_get_material(0).albedo_color = Color.CORAL
+	material_override.albedo_color = Color.CORAL
+	mesh.material_override = material_override
 	
 
 func _on_shock_timeout() -> void:
 	is_angry = true
-	mesh.mesh.surface_get_material(0).albedo_color = Color.RED
+	material_override.albedo_color = Color.RED
+	mesh.material_override = material_override
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:

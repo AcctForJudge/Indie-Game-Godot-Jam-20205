@@ -1,12 +1,13 @@
-[gd_scene load_steps=90 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=93 format=4 uid="uid://5j7cp6blyyn3"]
 
 [ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/game.gd" id="1_wrm1d"]
-[ext_resource type="Texture2D" uid="uid://de47gvpljb1gb" path="res://icon.svg" id="2_3dryh"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_7t8sx"]
 [ext_resource type="Texture2D" uid="uid://bfkff6kt24vq4" path="res://Assets/close-up-mixture-clay-powder.jpg" id="3_i6g32"]
 [ext_resource type="PackedScene" uid="uid://bwterxum3gdx" path="res://Scenes/player.tscn" id="3_wowpa"]
 [ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/kenney_building-kit/Models/GLB format/Textures/colormap.png" id="5_mg4q0"]
+[ext_resource type="PackedScene" uid="uid://bah0gexectnb5" path="res://Scenes/npc.tscn" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://b4x7h32are8n5" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenFridge.glb" id="6_vm72l"]
+[ext_resource type="PackedScene" uid="uid://7aavydtfg5th" path="res://Scenes/laptop.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://bh5e034hrdytl" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCabinetCornerRound.glb" id="7_22asu"]
 [ext_resource type="PackedScene" uid="uid://s3qb4mvhkso7" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenSink.glb" id="8_fkdbe"]
 [ext_resource type="PackedScene" uid="uid://dd6yy8rgo5w72" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenStove.glb" id="9_81klo"]
@@ -20,7 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://dvljp2l47pi5l" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCabinetDrawer.glb" id="17_d3cha"]
 [ext_resource type="PackedScene" uid="uid://cy1bxmfyd51ij" path="res://Assets/kenney_furniture-kit/GLTF format/lampRoundFloor.glb" id="18_i26dy"]
 [ext_resource type="PackedScene" uid="uid://cbbwr5x47ncf" path="res://Assets/kenney_furniture-kit/GLTF format/lampRoundTable.glb" id="19_lmoi6"]
-[ext_resource type="PackedScene" uid="uid://dtdl2oxdqoqox" path="res://Scenes/pair.tscn" id="21_7t8sx"]
+[ext_resource type="Script" uid="uid://ctloclmkxwknh" path="res://Scripts/npc.gd" id="21_mg4q0"]
 [ext_resource type="PackedScene" uid="uid://cn5t478yhuv2r" path="res://Scenes/police.tscn" id="23_mg4q0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bi5fs"]
@@ -31,10 +32,6 @@ sky_material = SubResource("ProceduralSkyMaterial_bi5fs")
 [sub_resource type="Environment" id="Environment_a0tk4"]
 background_mode = 2
 sky = SubResource("Sky_okq71")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_noarx"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_wowpa"]
 vertices = PackedVector3Array(-49.5, 0.523884, -7.5, -14, 0.523884, -7.5, -13.5, 0.523884, -8, -13.5, 0.523884, -49.5, -49.5, 0.523884, -49.5, 7.5, 0.523884, -8, 7.5, 0.523884, -49.5, 8, 0.523884, -7.5, 49.5, 0.523884, -7.5, 49.5, 0.523884, -49.5, -13.75, 6.02388, -7.5, -14, 6.02388, -8, -14, 6.02388, 9.75, -13.5, 6.02388, 9.5, 7.5, 6.02388, 9.25, 7.75, 6.02388, 9.75, 7.75, 6.02388, -8, 7.25, 6.02388, -7.75, -49.5, 0.523884, 9.25, -14, 0.523884, 9.25, 7, 0.523884, 0.75, 7, 0.523884, 1, 7.75, 0.523884, 1.25, 7.75, 0.523884, 0.5, 8, 0.523884, 8.25, 8, 0.523884, 9.25, 49.5, 0.523884, 9.25, 8, 0.523884, -6.25, 7.5, 0.523884, -6, 7.5, 0.523884, 8, 0.75, 5.52388, 8.5, 0.75, 5.27388, 6.5, 0.25, 5.27388, 6.25, -12.75, 5.52388, 8.5, 0.25, 5.27388, -4.5, 0.75, 5.27388, -4.75, 0.75, 5.52388, -6.75, -12.75, 5.52388, -6.75, 0.25, 5.27388, 5.25, 0.75, 5.27388, 5, 0.75, 5.27388, -3.25, 0.25, 5.27388, -3.5, 1.5, 5.27388, 6.25, 6.5, 5.52388, 8.5, 1.5, 5.27388, -4.5, 6.5, 5.52388, -6.75, 1.5, 5.27388, -3.5, 1.5, 5.27388, 5.25, -10.75, 0.523884, -6.25, -10.75, 0.523884, 8, -8.5, 0.523884, 8, -8.5, 0.523884, -6.25, -6, 0.523884, 0.5, -3, 0.523884, 0.5, -2.75, 0.523884, -0.25, -2, 0.523884, -6.25, -6, 0.523884, -6.25, -2, 0.523884, -0.25, 6, 0.523884, 1.25, 6, 0.523884, 0.5, -1.5, 0.523884, 0, -1.5, 0.523884, 1, -2, 0.523884, 1.25, 6, 0.523884, 2, 6, 0.523884, -6.25, -7.5, 1.52388, -4.5, -7.5, 1.52388, -3, -7, 1.52388, -3, -7, 1.52388, -4.5, -7.5, 1.52388, -1.5, -7.5, 1.52388, 0, -7, 1.52388, 0, -7, 1.52388, -1.5, -12.25, 2.02388, 2.5, -11.75, 2.02388, 2.75, -11.75, 1.77388, -0.5, -12.25, 1.77388, -0.5, -2.75, 0.523884, 1.25, -6, 0.523884, 8, 6, 0.523884, 8, -7.5, 1.52388, 1.5, -7.5, 1.52388, 3, -7, 1.52388, 3, -7, 1.52388, 1.5, -7.5, 1.52388, 4.5, -7.5, 1.52388, 6, -7, 1.52388, 6, -7, 1.52388, 4.5, -7.5, 1.52388, 7.5, -7.5, 1.52388, 8, -7, 1.52388, 8, -7, 1.52388, 7.5, -13.75, 0.523884, 9.75, -49.5, 0.523884, 49.5, -12.5, 0.523884, 49.5, -12.5, 0.523884, 9.75, 7.75, 0.523884, 9.75, 6.25, 0.523884, 9.75, 6.5, 0.523884, 49.5, 49.5, 0.523884, 49.5)
@@ -618,6 +615,17 @@ albedo_texture = ExtResource("3_i6g32")
 metallic_specular = 0.0
 uv1_triplanar = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acqhf"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mg4q0"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_acqhf")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_acqhf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxsvc"]
+
 [node name="Game" type="Node3D"]
 script = ExtResource("1_wrm1d")
 
@@ -630,29 +638,6 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_a0tk4")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 1.58743, -0.294358)
-material_override = SubResource("StandardMaterial3D_noarx")
-mesh = SubResource("PlaneMesh_noarx")
-
-[node name="SubViewport" type="SubViewport" parent="."]
-handle_input_locally = false
-render_target_update_mode = 4
-
-[node name="Panel" type="Panel" parent="SubViewport"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="SubViewport/Panel"]
-texture = ExtResource("2_3dryh")
-
-[node name="Ground" type="Node3D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("3_wowpa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.7365, 1.08672, 20.1844)
@@ -1101,15 +1086,47 @@ size = Vector3(100, 1, 100)
 
 [node name="NPCS" type="Node3D" parent="."]
 
-[node name="Pair 1" parent="NPCS" instance=ExtResource("21_7t8sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.02289, 1.55116, 2.95271)
+[node name="Pair 1" type="Node3D" parent="NPCS"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.77575, 1.1639, 7.20099)
 
-[node name="Pair 2" parent="NPCS" instance=ExtResource("21_7t8sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.84412, 1.28762, 7.31583)
+[node name="NPC" parent="NPCS/Pair 1" instance=ExtResource("6_i6g32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13052, 0, 0)
 
-[node name="Pair 3" parent="NPCS" instance=ExtResource("21_7t8sx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.59678, 1.26414, -1.399)
+[node name="Laptop" parent="NPCS/Pair 1" instance=ExtResource("7_1l0tm")]
+transform = Transform3D(-0.0174523, 0, 0.999848, 0, 1, 0, -0.999848, 0, -0.0174523, -1.02728, 0.299156, -0.0139861)
+
+[node name="Pair 2" type="Node3D" parent="NPCS"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.04692, 1.06696, 2.01531)
+
+[node name="NPC" type="CharacterBody3D" parent="NPCS/Pair 2" node_paths=PackedStringArray("nav_agent", "mesh")]
+script = ExtResource("21_mg4q0")
+nav_agent = NodePath("NavigationAgent3D")
+mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NPCS/Pair 2/NPC"]
+mesh = SubResource("CapsuleMesh_mg4q0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCS/Pair 2/NPC"]
+shape = SubResource("CapsuleShape3D_acqhf")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="NPCS/Pair 2/NPC"]
+
+[node name="shock" type="Timer" parent="NPCS/Pair 2/NPC"]
+one_shot = true
+
+[node name="Area3D" type="Area3D" parent="NPCS/Pair 2/NPC"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCS/Pair 2/NPC/Area3D"]
+shape = SubResource("CapsuleShape3D_xxsvc")
+
+[node name="Laptop" parent="NPCS/Pair 2" instance=ExtResource("7_1l0tm")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.975124, 0.298397, 0)
 
 [node name="Police" parent="." node_paths=PackedStringArray("player") instance=ExtResource("23_mg4q0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.8915, 0.964934, 16.3135)
 player = NodePath("../Player")
+
+[connection signal="timeout" from="NPCS/Pair 2/NPC/shock" to="NPCS/Pair 2/NPC" method="_on_shock_timeout"]
+[connection signal="body_entered" from="NPCS/Pair 2/NPC/Area3D" to="NPCS/Pair 2/NPC" method="_on_area_3d_body_entered"]
