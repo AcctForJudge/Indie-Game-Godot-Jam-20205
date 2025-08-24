@@ -15,7 +15,7 @@ func _ready():
 		is_ddg = true
 	# Clear the viewport.
 	var viewport: SubViewport = $SubViewport
-	$SubViewport.set_clear_mode(SubViewport.CLEAR_MODE_ONCE)
+	viewport.set_clear_mode(SubViewport.CLEAR_MODE_ONCE)
 
 	# Retrieve the texture and set it to the viewport quad.
 	surface.material_override.albedo_texture = viewport.get_texture()
