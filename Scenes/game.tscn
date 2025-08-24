@@ -1,14 +1,12 @@
-[gd_scene load_steps=91 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=90 format=4 uid="uid://5j7cp6blyyn3"]
 
-[ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/node_3d.gd" id="1_wrm1d"]
+[ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://de47gvpljb1gb" path="res://icon.svg" id="2_3dryh"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_7t8sx"]
 [ext_resource type="Texture2D" uid="uid://bfkff6kt24vq4" path="res://Assets/close-up-mixture-clay-powder.jpg" id="3_i6g32"]
 [ext_resource type="PackedScene" uid="uid://bwterxum3gdx" path="res://Scenes/player.tscn" id="3_wowpa"]
 [ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/kenney_building-kit/Models/GLB format/Textures/colormap.png" id="5_mg4q0"]
-[ext_resource type="PackedScene" uid="uid://bah0gexectnb5" path="res://Scenes/npc.tscn" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://b4x7h32are8n5" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenFridge.glb" id="6_vm72l"]
-[ext_resource type="PackedScene" uid="uid://7aavydtfg5th" path="res://Scenes/laptop.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://bh5e034hrdytl" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCabinetCornerRound.glb" id="7_22asu"]
 [ext_resource type="PackedScene" uid="uid://s3qb4mvhkso7" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenSink.glb" id="8_fkdbe"]
 [ext_resource type="PackedScene" uid="uid://dd6yy8rgo5w72" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenStove.glb" id="9_81klo"]
@@ -22,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://dvljp2l47pi5l" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenCabinetDrawer.glb" id="17_d3cha"]
 [ext_resource type="PackedScene" uid="uid://cy1bxmfyd51ij" path="res://Assets/kenney_furniture-kit/GLTF format/lampRoundFloor.glb" id="18_i26dy"]
 [ext_resource type="PackedScene" uid="uid://cbbwr5x47ncf" path="res://Assets/kenney_furniture-kit/GLTF format/lampRoundTable.glb" id="19_lmoi6"]
+[ext_resource type="PackedScene" uid="uid://dtdl2oxdqoqox" path="res://Scenes/pair.tscn" id="21_7t8sx"]
 [ext_resource type="PackedScene" uid="uid://cn5t478yhuv2r" path="res://Scenes/police.tscn" id="23_mg4q0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bi5fs"]
@@ -656,7 +655,7 @@ texture = ExtResource("2_3dryh")
 [node name="Ground" type="Node3D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("3_wowpa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.7357, 1.08672, 46.2529)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.7365, 1.08672, 20.1844)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavigationMesh_wowpa")
@@ -1102,17 +1101,15 @@ size = Vector3(100, 1, 100)
 
 [node name="NPCS" type="Node3D" parent="."]
 
-[node name="Pair 1" type="Node3D" parent="NPCS"]
+[node name="Pair 1" parent="NPCS" instance=ExtResource("21_7t8sx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.02289, 1.55116, 2.95271)
 
-[node name="NPC" parent="NPCS/Pair 1" instance=ExtResource("6_i6g32")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.931485, 0, 0)
+[node name="Pair 2" parent="NPCS" instance=ExtResource("21_7t8sx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.84412, 1.28762, 7.31583)
 
-[node name="Laptop" parent="NPCS/Pair 1" node_paths=PackedStringArray("npc_owner", "player") instance=ExtResource("7_1l0tm")]
-transform = Transform3D(-0.103852, 0, 0.994593, 0, 1, 0, -0.994593, 0, -0.103852, -2.76583, 0, 0)
-npc_owner = NodePath("../NPC")
-player = NodePath("../../../Player")
+[node name="Pair 3" parent="NPCS" instance=ExtResource("21_7t8sx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.59678, 1.26414, -1.399)
 
 [node name="Police" parent="." node_paths=PackedStringArray("player") instance=ExtResource("23_mg4q0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5807, 0.964934, 42.382)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.8915, 0.964934, 16.3135)
 player = NodePath("../Player")

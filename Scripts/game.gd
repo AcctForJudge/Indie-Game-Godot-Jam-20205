@@ -10,4 +10,9 @@ func _ready():
 	mesh_instance_3d.material_override.albedo_texture = viewport.get_texture()
 	
 	for child in $NPCS.get_children():
-		child.get_child(0).player = $Player
+		var npc: NPC = child.get_child(0)
+		var device: Device = child.get_child(1)
+		npc.player = $Player
+		device.player = $Player
+		device.npc_owner = npc
+		

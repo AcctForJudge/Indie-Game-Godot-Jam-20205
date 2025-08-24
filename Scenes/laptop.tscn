@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://7aavydtfg5th"]
+[gd_scene load_steps=11 format=4 uid="uid://7aavydtfg5th"]
 
 [ext_resource type="Script" uid="uid://d4fvf8w0xdd4s" path="res://Scripts/device.gd" id="1_63bx0"]
 
@@ -9,7 +9,6 @@ emission_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1jqb"]
 resource_name = "metal"
-albedo_color = Color(0.875925, 0.917687, 0.925891, 1)
 emission_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xmkj0"]
@@ -96,7 +95,18 @@ shadow_mesh = SubResource("ArrayMesh_487ej")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_s0mjt"]
 points = PackedVector3Array(0.585669, 0.376153, -0.512192, 0.0226381, 0.328838, -0.53366, 0.0148075, 0.0075039, -0.389956, 0.00478426, 0.0333781, 0.00196499, 0.59561, 0.000994121, -0.0156101, 0.585192, 0.0075039, -0.389956, 0.0143304, 0.376153, -0.512192, 0.595216, 0.0333781, 0.00196499, 0.596304, 0.343066, -0.533341, 0.0136611, 0.00100168, -0.00633894, -0.00476193, 0.357102, -0.502677, -0.00476193, 0.0333781, -0.00760451, 0.604762, 0.357102, -0.502677, 0.585466, 0.351442, -0.541241, 0.604762, 0.0333781, -0.00760451, 0.0145341, 0.351442, -0.541241, 0.577362, 0.328838, -0.53366, 0.585669, 0.376153, -0.521707, 0.586339, 0.00100166, -0.00633892, 0.00438986, 0.000994143, -0.0156101, 0.0143304, 0.376153, -0.521707, 0.00369573, 0.343066, -0.533341, 0.0267677, 0.358733, -0.538338, 0.573232, 0.358733, -0.538338, 0.0121423, 0.311606, -0.525954, 0.587858, 0.311606, -0.525954)
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_63bx0"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63bx0"]
+albedo_texture = SubResource("ViewportTexture_63bx0")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_63bx0"]
+size = Vector2(0.58, 0.365)
+
 [node name="Laptop" type="StaticBody3D"]
+collision_layer = 7
+collision_mask = 7
 script = ExtResource("1_63bx0")
 
 [node name="laptop(Clone)" type="MeshInstance3D" parent="."]
@@ -107,3 +117,30 @@ skeleton = NodePath("")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.311873, 0, 0.366799)
 shape = SubResource("ConvexPolygonShape3D_s0mjt")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+render_target_clear_mode = 2
+
+[node name="Panel" type="Panel" parent="SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SubViewport/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "to DDG or to Google"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="surface" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.40621, -0.91378, 0, 0.91378, 0.40621, -0.0033901, 0.186293, -0.0693427)
+material_override = SubResource("StandardMaterial3D_63bx0")
+mesh = SubResource("PlaneMesh_63bx0")

@@ -38,4 +38,5 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		on_capturing_player()
 
 func on_capturing_player():
+	player.is_holding = false
 	get_parent().queue_free()

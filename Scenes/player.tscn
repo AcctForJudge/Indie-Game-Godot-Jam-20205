@@ -9,7 +9,6 @@ radius = 0.55
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 3
-collision_mask = 3
 script = ExtResource("1_v0iea")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
@@ -26,6 +25,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.509005)
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
 target_position = Vector3(0, -3, 0)
+collision_mask = 7
 collide_with_areas = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -53,4 +53,4 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Device Position" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18797, -1.26811)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.256081, -1.73113)

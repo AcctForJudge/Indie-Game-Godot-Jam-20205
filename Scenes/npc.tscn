@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://ctloclmkxwknh" path="res://Scripts/npc.gd" id="1_acqhf"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b0k6i"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acqhf"]
 albedo_color = Color(1, 1, 0, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_b0k6i"]
-material = SubResource("StandardMaterial3D_b0k6i")
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xxsvc"]
+material = SubResource("StandardMaterial3D_acqhf")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_acqhf"]
 
@@ -19,7 +19,7 @@ nav_agent = NodePath("NavigationAgent3D")
 mesh = NodePath("MeshInstance3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_b0k6i")
+mesh = SubResource("CapsuleMesh_xxsvc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_acqhf")
@@ -30,8 +30,8 @@ shape = SubResource("CapsuleShape3D_acqhf")
 one_shot = true
 
 [node name="Area3D" type="Area3D" parent="."]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 0
+collision_mask = 6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("CapsuleShape3D_xxsvc")

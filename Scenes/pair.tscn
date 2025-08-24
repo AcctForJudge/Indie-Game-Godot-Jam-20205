@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://dtdl2oxdqoqox"]
+
+[ext_resource type="Script" uid="uid://ctloclmkxwknh" path="res://Scripts/npc.gd" id="1_yil20"]
+[ext_resource type="PackedScene" uid="uid://7aavydtfg5th" path="res://Scenes/laptop.tscn" id="2_8j427"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acqhf"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xxsvc"]
+material = SubResource("StandardMaterial3D_acqhf")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_acqhf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxsvc"]
+radius = 0.692935
+
+[node name="Pair 1" type="Node3D"]
+
+[node name="NPC" type="CharacterBody3D" parent="." node_paths=PackedStringArray("nav_agent", "mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.931485, 0, 0)
+script = ExtResource("1_yil20")
+nav_agent = NodePath("NavigationAgent3D")
+mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NPC"]
+mesh = SubResource("CapsuleMesh_xxsvc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPC"]
+shape = SubResource("CapsuleShape3D_acqhf")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="NPC"]
+
+[node name="shock" type="Timer" parent="NPC"]
+one_shot = true
+
+[node name="Area3D" type="Area3D" parent="NPC"]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPC/Area3D"]
+shape = SubResource("CapsuleShape3D_xxsvc")
+
+[node name="Laptop" parent="." node_paths=PackedStringArray("npc_owner") instance=ExtResource("2_8j427")]
+transform = Transform3D(-8.74228e-08, 0, 2, 0, 2, 0, -2, 0, -8.74228e-08, -2.76583, 0, 0)
+npc_owner = NodePath("../NPC")
+
+[connection signal="timeout" from="NPC/shock" to="NPC" method="_on_shock_timeout"]
+[connection signal="body_entered" from="NPC/Area3D" to="NPC" method="_on_area_3d_body_entered"]
