@@ -2,16 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ctloclmkxwknh" path="res://Scripts/npc.gd" id="1_acqhf"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acqhf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t8sx"]
 albedo_color = Color(1, 1, 0, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_acqhf"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_acqhf")
+material = SubResource("StandardMaterial3D_7t8sx")
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_acqhf"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_81klo"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxsvc"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tgy6u"]
 
 [node name="NPC" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent", "mesh")]
 script = ExtResource("1_acqhf")
@@ -22,7 +22,7 @@ mesh = NodePath("MeshInstance3D")
 mesh = SubResource("CapsuleMesh_acqhf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("CapsuleShape3D_acqhf")
+shape = SubResource("CapsuleShape3D_81klo")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 
@@ -34,7 +34,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
-shape = SubResource("CapsuleShape3D_xxsvc")
+shape = SubResource("CapsuleShape3D_tgy6u")
 
 [connection signal="timeout" from="shock" to="." method="_on_shock_timeout"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

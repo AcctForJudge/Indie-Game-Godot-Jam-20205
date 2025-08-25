@@ -1,3 +1,4 @@
+@tool
 class_name Device
 extends StaticBody3D
 
@@ -15,7 +16,7 @@ var is_showing: bool = false
 
 func _ready():
 	var num = randi() % 100 + 1
-	if num > 80:
+	if num > 50:
 		is_ddg = true
 		sprite_2d.texture = load("res://Assets/Pictures/2025-08-24 11.05.47 duckduckgo.com e821ce8bede3.jpg")
 	else:

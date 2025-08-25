@@ -1,22 +1,23 @@
-[gd_scene load_steps=11 format=4 uid="uid://7aavydtfg5th"]
+[gd_scene load_steps=12 format=4 uid="uid://7aavydtfg5th"]
 
 [ext_resource type="Script" uid="uid://d4fvf8w0xdd4s" path="res://Scripts/device.gd" id="1_63bx0"]
+[ext_resource type="Texture2D" uid="uid://iwlk4lk5l2i4" path="res://Assets/Pictures/Screenshot 2025-08-24 192733.png" id="2_bqs7m"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yfu23"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mucmn"]
 resource_name = "metalDark"
 albedo_color = Color(0.589021, 0.656282, 0.656282, 1)
 emission_enabled = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1jqb"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8m3t6"]
 resource_name = "metal"
 emission_enabled = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xmkj0"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ese38"]
 resource_name = "metalMedium"
 albedo_color = Color(0.641088, 0.71296, 0.71296, 1)
 emission_enabled = true
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_487ej"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_oeip8"]
 _surfaces = [{
 "aabb": AABB(0, 0, -0.545603, 0.6, 0.367749, 0.545603),
 "format": 34896613377,
@@ -50,7 +51,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_63cbr"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_xe308"]
 resource_name = "laptop_Mesh laptop"
 _surfaces = [{
 "aabb": AABB(0, 0, -0.545603, 0.6, 0.367749, 0.545603),
@@ -58,7 +59,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAgADAAAAAwAEAAAABAAFAAAABgAHAAgACAAJAAYACgALAAwADAANAAoADgAPABAAEAARAA4AEgATABQAFAAVABIAFgAXABgAGQAYABcAGAAaABYAGAAbABoAGwAcABoAFwAdABkAHQAcABkAHQAaABwAHQAeABoAHQAfAB4AIAAhACIAIgAjACAAIwAkACAAIwAlACQAJgAnACgAKAApACYAKgArACwALAAtACoALgAvADAAMAAxAC4AMQAyAC4AMQAzADIANAA1ADYANwA2ADUAOAA1ADQANQA5ADcAOQA6ADcAOwA4ADQANAA8ADsAOwA9ADgANgA+ADQAOgA5AD4ANgA/AD4APwA6AD4APQBAADgAOQBAAEEAOQBBAD4AQgBBAEAAPQBCAEAAQQBDAD4APQBEAEIAQwBEAD4APQA+AEQAPQBFAD4ARgBHAEgASABJAEYASQBKAEYASgBLAEYA"),
-"material": SubResource("StandardMaterial3D_yfu23"),
+"material": SubResource("StandardMaterial3D_mucmn"),
 "name": "metalDark",
 "primitive": 3,
 "uv_scale": Vector4(47.2441, 41.0943, 0, 0),
@@ -70,7 +71,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 6,
 "index_data": PackedByteArray("AAABAAIAAgADAAAA"),
-"material": SubResource("StandardMaterial3D_b1jqb"),
+"material": SubResource("StandardMaterial3D_8m3t6"),
 "name": "metal",
 "primitive": 3,
 "uv_scale": Vector4(44.0703, 37.9205, 0, 0),
@@ -82,7 +83,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 18,
 "index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgA"),
-"material": SubResource("StandardMaterial3D_xmkj0"),
+"material": SubResource("StandardMaterial3D_ese38"),
 "name": "metalMedium",
 "primitive": 3,
 "uv_scale": Vector4(43.3627, 22.7577, 0, 0),
@@ -90,18 +91,19 @@ _surfaces = [{
 "vertex_data": PackedByteArray("Q3kAAP///78TQAAA////vxNAAAA6x/+/Q3kAADrH/79MswAAU5b/vwAAAABTlv+/AAAAAAAA/79MswAAAAD/v///AABTlv+/qMIAAFOW/7+owgAAAAD/v///AAAAAP+/////f////3////9/////f////3////9/////f////3////9/////f////3////9/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_487ej")
+shadow_mesh = SubResource("ArrayMesh_oeip8")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_s0mjt"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d3cha"]
 points = PackedVector3Array(0.585669, 0.376153, -0.512192, 0.0226381, 0.328838, -0.53366, 0.0148075, 0.0075039, -0.389956, 0.00478426, 0.0333781, 0.00196499, 0.59561, 0.000994121, -0.0156101, 0.585192, 0.0075039, -0.389956, 0.0143304, 0.376153, -0.512192, 0.595216, 0.0333781, 0.00196499, 0.596304, 0.343066, -0.533341, 0.0136611, 0.00100168, -0.00633894, -0.00476193, 0.357102, -0.502677, -0.00476193, 0.0333781, -0.00760451, 0.604762, 0.357102, -0.502677, 0.585466, 0.351442, -0.541241, 0.604762, 0.0333781, -0.00760451, 0.0145341, 0.351442, -0.541241, 0.577362, 0.328838, -0.53366, 0.585669, 0.376153, -0.521707, 0.586339, 0.00100166, -0.00633892, 0.00438986, 0.000994143, -0.0156101, 0.0143304, 0.376153, -0.521707, 0.00369573, 0.343066, -0.533341, 0.0267677, 0.358733, -0.538338, 0.573232, 0.358733, -0.538338, 0.0121423, 0.311606, -0.525954, 0.587858, 0.311606, -0.525954)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_u0425"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_bqs7m"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63bx0"]
-albedo_texture = SubResource("ViewportTexture_u0425")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gwgrw"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_bqs7m")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_bqs7m"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_63bx0"]
 resource_local_to_scene = true
 size = Vector2(0.55, 0.33)
 
@@ -110,17 +112,17 @@ script = ExtResource("1_63bx0")
 
 [node name="laptop(Clone)" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.311873, 0, 0.366799)
-mesh = SubResource("ArrayMesh_63cbr")
+mesh = SubResource("ArrayMesh_xe308")
 skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.311873, 0, 0.366799)
-shape = SubResource("ConvexPolygonShape3D_s0mjt")
+shape = SubResource("ConvexPolygonShape3D_d3cha")
 
 [node name="surface" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.40621, -0.91378, 0, 0.91378, 0.40621, -0.0033901, 0.186293, -0.0693427)
-material_override = SubResource("StandardMaterial3D_63bx0")
-mesh = SubResource("PlaneMesh_bqs7m")
+material_override = SubResource("StandardMaterial3D_gwgrw")
+mesh = SubResource("PlaneMesh_63bx0")
 
 [node name="SubViewport" type="SubViewport" parent="."]
 size = Vector2i(1151, 652)
@@ -148,8 +150,10 @@ vertical_alignment = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="SubViewport/Panel/Label"]
 scale = Vector2(1, 1.2444)
+texture = ExtResource("2_bqs7m")
 centered = false
 
 [node name="Show Sprite" type="Timer" parent="."]
+wait_time = 6.0
 
 [connection signal="timeout" from="Show Sprite" to="." method="_on_show_sprite_timeout"]

@@ -73,7 +73,6 @@ func _physics_process(delta: float) -> void:
 		interact_ui.hide()
 	cam.transform.origin = bob_head(time)
 	move_and_slide()
-	print(ddgs_captured)
 
 ## Bobbing animation when moving
 func bob_head(time: float) -> Vector3:
