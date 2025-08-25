@@ -34,8 +34,10 @@ func interact():
 		player.is_holding = false
 		if device.is_ddg:
 			label.text = good_text
+			player.ddgs_captured += 1
 		else:
 			label.text = bad_text
+			# game over function
 		npc.get_parent().queue_free()
 	else:
 		label.text = bich_ko_text

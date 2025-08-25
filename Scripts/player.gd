@@ -21,6 +21,8 @@ var item: Device
 var is_holding := false
 var can_move := false
 var device: Device
+var ddgs_captured : int = 0
+
 
 const bobf := 2
 const boba := 0.1
@@ -50,8 +52,7 @@ func _physics_process(delta: float) -> void:
 	time += delta * velocity.length() * float(is_on_floor())
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-
+		
 	if can_move:
 		handle_interactions()
 
@@ -72,6 +73,7 @@ func _physics_process(delta: float) -> void:
 		interact_ui.hide()
 	cam.transform.origin = bob_head(time)
 	move_and_slide()
+	print(ddgs_captured)
 
 ## Bobbing animation when moving
 func bob_head(time: float) -> Vector3:

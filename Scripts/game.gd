@@ -1,5 +1,10 @@
 extends Node3D
 
+var playing := true
+var score : float = 0.0 # some calc with time and ddgs captured (player script)
+# game timer 
+@onready var timer: Timer = $Timer
+
 
 func _ready():
 
