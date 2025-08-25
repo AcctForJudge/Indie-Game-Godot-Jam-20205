@@ -1,4 +1,4 @@
-[gd_scene load_steps=94 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=95 format=4 uid="uid://5j7cp6blyyn3"]
 
 [ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_7t8sx"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cbbwr5x47ncf" path="res://Assets/kenney_furniture-kit/GLTF format/lampRoundTable.glb" id="19_lmoi6"]
 [ext_resource type="PackedScene" uid="uid://bah0gexectnb5" path="res://Scenes/npc.tscn" id="20_7t8sx"]
 [ext_resource type="PackedScene" uid="uid://7aavydtfg5th" path="res://Scenes/laptop.tscn" id="21_mg4q0"]
+[ext_resource type="PackedScene" uid="uid://cuw7rcgn4gwun" path="res://Scenes/pair.tscn" id="22_mg4q0"]
 [ext_resource type="PackedScene" uid="uid://cn5t478yhuv2r" path="res://Scenes/police.tscn" id="23_mg4q0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bi5fs"]
@@ -1147,16 +1148,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.42987, 1.20542, 1.8298)
 [node name="Laptop" parent="NPCS/Node3D" instance=ExtResource("21_mg4q0")]
 transform = Transform3D(0.189455, 0, 0.981889, 0, 1, 0, -0.981889, 0, 0.189455, -1.75607, 0.118079, 0)
 
-[node name="Node3D2" type="Node3D" parent="NPCS"]
+[node name="Pair" parent="NPCS" instance=ExtResource("22_mg4q0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.97175, 0.970033, 5.76868)
 
-[node name="NPC" parent="NPCS/Node3D2" instance=ExtResource("20_7t8sx")]
+[node name="Pair2" parent="NPCS" instance=ExtResource("22_mg4q0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.64804, 1.042, -1.13633)
 
-[node name="Laptop" parent="NPCS/Node3D2" instance=ExtResource("21_mg4q0")]
-transform = Transform3D(-0.0361554, 0, 0.999346, 0, 1, 0, -0.999346, 0, -0.0361554, -1.53987, 0.396912, 0)
+[node name="Pair3" parent="NPCS" instance=ExtResource("22_mg4q0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.39457, 1.042, -4.66515)
 
 [node name="Police" parent="." node_paths=PackedStringArray("player") instance=ExtResource("23_mg4q0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.8915, 0.964934, 16.3135)
 player = NodePath("../Player")
 
 [node name="Timer" type="Timer" parent="."]
+wait_time = 300.0

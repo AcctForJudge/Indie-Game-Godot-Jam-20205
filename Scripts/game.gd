@@ -1,6 +1,6 @@
 extends Node3D
 
-var playing := true
+var playing := false
 var score : float = 0.0 # some calc with time and ddgs captured (player script)
 # game timer 
 @onready var timer: Timer = $Timer
@@ -16,3 +16,5 @@ func _ready():
 		device.player = $Player
 		device.npc_owner = npc
 		
+	get_tree().create_timer(2).timeout
+	playing = true

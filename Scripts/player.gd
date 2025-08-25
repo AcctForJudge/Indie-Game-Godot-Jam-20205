@@ -34,6 +34,7 @@ const boba := 0.1
 @onready var interact_ui: CanvasLayer = $CanvasLayer
 @onready var cam: Camera3D = $Head/Camera3D
 @onready var device_position: Marker3D = $"Device Position"
+@onready var game: Node3D = $".."
 
 func _ready() -> void:
 	look_rotation.y = rotation.y
@@ -49,6 +50,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_look(event.relative)
 
 func _physics_process(delta: float) -> void:
+	if !game.playing:
+		return
 	time += delta * velocity.length() * float(is_on_floor())
 	if not is_on_floor():
 		velocity += get_gravity() * delta
