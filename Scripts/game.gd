@@ -3,6 +3,7 @@ extends Node3D
 
 var playing := false
 var score : float = 0.0 # some calc with time and ddgs captured (player script)
+var init:= true
 # game timer 
 @onready var timer: Timer = $Timer
 
@@ -20,3 +21,7 @@ func _ready():
 func _on_timer_timeout() -> void:
 	playing = false
 	
+func _on_play_pressed() -> void:
+	if init:
+		timer.start()
+		init = false

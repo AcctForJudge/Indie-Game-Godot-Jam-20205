@@ -1,6 +1,8 @@
 class_name Police
 extends CharacterBody3D
 
+signal count_increased
+
 @export var player: Player
 @export var locations: Node3D
 @export var nav_agent: NavigationAgent3D
@@ -41,6 +43,8 @@ func _physics_process(delta: float) -> void:
 		var dir	:= Vector3.ZERO
 		dir = (nav_agent.get_next_path_position() - global_position).normalized()
 		velocity = velocity.lerp(dir * speed, delta)
+	if text_timer.time_left > 0:
+		canvas_layer.show()
 	move_and_slide()
 
 func interact():
@@ -55,6 +59,7 @@ func interact():
 		if device.is_ddg:
 			label.text = good_text
 			player.ddgs_captured += 1
+			count_increased.emit()
 		else:
 			label.text = bad_text
 			# game over function

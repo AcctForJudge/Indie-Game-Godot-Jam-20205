@@ -1204,7 +1204,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.808, 1, -30.587)
 
 [node name="Paths" type="Node3D" parent="."]
 
-[node name="UI" type="Control" parent="." node_paths=PackedStringArray("game")]
+[node name="UI" type="Control" parent="." node_paths=PackedStringArray("game", "player", "police")]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1214,8 +1215,11 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("23_22asu")
 game = NodePath("..")
+player = NodePath("../Player")
+police = NodePath("../Police")
 
 [node name="Sprite2D" type="Sprite2D" parent="UI"]
+visible = false
 position = Vector2(662, 317)
 scale = Vector2(1, 1.22761)
 texture = ExtResource("23_vm72l")
@@ -1294,6 +1298,17 @@ offset_right = 88.0
 offset_bottom = 40.0
 grow_horizontal = 2
 
+[node name="Label" type="Label" parent="UI/Score"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Devices Captured: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Time Left" type="Panel" parent="UI"]
 visible = false
 layout_mode = 1
@@ -1304,10 +1319,24 @@ offset_left = -130.0
 offset_bottom = 40.0
 grow_horizontal = 0
 
-[node name="Pause" type="Panel" parent="UI"]
+[node name="Label" type="Label" parent="UI/Time Left"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Time Left: 300s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pause" type="Button" parent="UI"]
 visible = false
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_font_sizes/font_size = 20
+text = "||"
 
 [node name="Game Over" type="Panel" parent="UI"]
 visible = false
@@ -1318,8 +1347,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[connection signal="count_increased" from="Police" to="UI" method="_on_police_count_increased"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer" to="UI" method="_on_timer_timeout"]
+[connection signal="pressed" from="UI/Main Menu/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="UI/Main Menu/MarginContainer/VBoxContainer/Play" to="UI" method="_on_play_pressed"]
 [connection signal="pressed" from="UI/Main Menu/MarginContainer/VBoxContainer/Settings" to="UI" method="_on_settings_pressed"]
 [connection signal="pressed" from="UI/Main Menu/MarginContainer/VBoxContainer/Quit" to="UI" method="_on_quit_pressed"]
+[connection signal="pressed" from="UI/Pause" to="UI" method="_on_pause_pressed"]

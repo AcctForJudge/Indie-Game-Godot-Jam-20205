@@ -1,14 +1,21 @@
 extends Control
 
 @export var game: Game
+@export var player: Player
+@export var police: Police
+
+
 
 @onready var bg: Sprite2D = $Sprite2D
 @onready var main_menu: Panel = $"Main Menu"
 @onready var score: Panel = $Score
 @onready var time_left: Panel = $"Time Left"
-@onready var pause: Panel = $Pause
+@onready var pause: Button = $Pause
 @onready var game_over: Panel = $"Game Over"
 @onready var settings: Panel = $"Settings"
+@onready var timer: Timer = $"../Timer"
+@onready var time_left_label: Label = $"Time Left/Label"
+@onready var score_label: Label = $Score/Label
 
 func _on_timer_timeout() -> void:
 	main_menu.hide()
@@ -21,7 +28,8 @@ func _on_timer_timeout() -> void:
 	
 	game.playing = false
 
-
+func _process(delta: float) -> void:
+	time_left_label.text = "Time Left: %ds" % timer.time_left
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
@@ -35,6 +43,7 @@ func _on_play_pressed() -> void:
 	game_over.hide()
 	bg.hide()
 	game.playing = true
+	get_tree().paused = false
 
 func _on_settings_pressed() -> void:
 	main_menu.hide()
@@ -44,3 +53,20 @@ func _on_settings_pressed() -> void:
 	settings.show()
 	game_over.hide()
 	bg.show()
+
+
+func _on_police_count_increased() -> void:
+	score_label.text = "Devices Captured: %d" % player.ddgs_captured
+
+
+func _on_pause_pressed() -> void:
+	main_menu.show()
+	score.hide()
+	time_left.hide()
+	pause.hide()
+	settings.hide()
+	game_over.hide()
+	bg.show()
+	police.canvas_layer.hide()
+	game.playing = false
+	get_tree().paused = true
