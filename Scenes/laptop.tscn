@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=4 uid="uid://7aavydtfg5th"]
 
 [ext_resource type="Script" uid="uid://d4fvf8w0xdd4s" path="res://Scripts/device.gd" id="1_63bx0"]
-[ext_resource type="Texture2D" uid="uid://iwlk4lk5l2i4" path="res://Assets/Pictures/Screenshot 2025-08-24 192733.png" id="2_bqs7m"]
+[ext_resource type="Texture2D" uid="uid://o05gn3djfldh" path="res://Assets/Pictures/2025-08-24 11.05.47 duckduckgo.com e821ce8bede3.jpg" id="2_bqs7m"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mucmn"]
 resource_name = "metalDark"
@@ -96,12 +96,12 @@ shadow_mesh = SubResource("ArrayMesh_oeip8")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d3cha"]
 points = PackedVector3Array(0.585669, 0.376153, -0.512192, 0.0226381, 0.328838, -0.53366, 0.0148075, 0.0075039, -0.389956, 0.00478426, 0.0333781, 0.00196499, 0.59561, 0.000994121, -0.0156101, 0.585192, 0.0075039, -0.389956, 0.0143304, 0.376153, -0.512192, 0.595216, 0.0333781, 0.00196499, 0.596304, 0.343066, -0.533341, 0.0136611, 0.00100168, -0.00633894, -0.00476193, 0.357102, -0.502677, -0.00476193, 0.0333781, -0.00760451, 0.604762, 0.357102, -0.502677, 0.585466, 0.351442, -0.541241, 0.604762, 0.0333781, -0.00760451, 0.0145341, 0.351442, -0.541241, 0.577362, 0.328838, -0.53366, 0.585669, 0.376153, -0.521707, 0.586339, 0.00100166, -0.00633892, 0.00438986, 0.000994143, -0.0156101, 0.0143304, 0.376153, -0.521707, 0.00369573, 0.343066, -0.533341, 0.0267677, 0.358733, -0.538338, 0.573232, 0.358733, -0.538338, 0.0121423, 0.311606, -0.525954, 0.587858, 0.311606, -0.525954)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_bqs7m"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_gwgrw"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gwgrw"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_bqs7m")
+albedo_texture = SubResource("ViewportTexture_gwgrw")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_63bx0"]
 resource_local_to_scene = true
@@ -154,6 +154,6 @@ texture = ExtResource("2_bqs7m")
 centered = false
 
 [node name="Show Sprite" type="Timer" parent="."]
-wait_time = 6.0
+wait_time = 5.0
 
 [connection signal="timeout" from="Show Sprite" to="." method="_on_show_sprite_timeout"]

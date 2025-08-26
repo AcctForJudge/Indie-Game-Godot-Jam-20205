@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var player: Player
 @export var nav_agent: NavigationAgent3D
 @export var mesh: MeshInstance3D
+@export var game: Game
 # vars
 var is_angry := false
 var speed := 10.0
@@ -16,6 +17,8 @@ var speed := 10.0
 
 
 func _process(delta: float) -> void:
+	if !game.playing:
+		return
 	if is_angry:
 		nav_agent.target_position = player.global_position
 		var dir	:= Vector3.ZERO

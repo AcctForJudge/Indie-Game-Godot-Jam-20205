@@ -2,8 +2,13 @@ class_name Police
 extends CharacterBody3D
 
 @export var player: Player
+@export var locations: Node3D
+@export var nav_agent: NavigationAgent3D
+@export var game: Game
 
 var device: Device
+var target_pos: Vector3
+var speed: float = 10.0
 
 const init_text := """I hate people who use DuckDuckGo as their search engine.
 I need you to find as many of them as possible at the Cafe and bring their devices to me."""
@@ -22,6 +27,17 @@ const bich_ko_text := "I believe I gave you an order. Or do you wanna get arrest
 func _ready() -> void:
 	label.text = init_text
 	text_timer.start()
+	target_pos = global_position
+
+func _physics_process(delta: float) -> void:
+	if !game.playing:
+		return
+	if global_position != target_pos:
+		nav_agent.target_position = target_pos
+		var dir	:= Vector3.ZERO
+		dir = (nav_agent.get_next_path_position() - global_position).normalized()
+		velocity = velocity.lerp(dir * speed, delta)
+	move_and_slide()
 
 func interact():
 	player.can_move = false
@@ -46,3 +62,6 @@ func interact():
 func _on_text_timer_timeout() -> void:
 	player.can_move = true
 	canvas_layer.hide()
+	target_pos = locations.get_children().pick_random().global_position
+	
+	

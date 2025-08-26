@@ -1,8 +1,7 @@
-[gd_scene load_steps=95 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=97 format=4 uid="uid://5j7cp6blyyn3"]
 
 [ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_7t8sx"]
-[ext_resource type="Texture2D" uid="uid://bfkff6kt24vq4" path="res://Assets/close-up-mixture-clay-powder.jpg" id="3_i6g32"]
 [ext_resource type="PackedScene" uid="uid://bwterxum3gdx" path="res://Scenes/player.tscn" id="3_wowpa"]
 [ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/kenney_building-kit/Models/GLB format/Textures/colormap.png" id="5_mg4q0"]
 [ext_resource type="PackedScene" uid="uid://b4x7h32are8n5" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenFridge.glb" id="6_vm72l"]
@@ -22,7 +21,9 @@
 [ext_resource type="PackedScene" uid="uid://bah0gexectnb5" path="res://Scenes/npc.tscn" id="20_7t8sx"]
 [ext_resource type="PackedScene" uid="uid://7aavydtfg5th" path="res://Scenes/laptop.tscn" id="21_mg4q0"]
 [ext_resource type="PackedScene" uid="uid://cuw7rcgn4gwun" path="res://Scenes/pair.tscn" id="22_mg4q0"]
+[ext_resource type="Script" uid="uid://bbm2qhpu3ptqa" path="res://Scripts/ui.gd" id="23_22asu"]
 [ext_resource type="PackedScene" uid="uid://cn5t478yhuv2r" path="res://Scenes/police.tscn" id="23_mg4q0"]
+[ext_resource type="Texture2D" uid="uid://o05gn3djfldh" path="res://Assets/Pictures/2025-08-24 11.05.47 duckduckgo.com e821ce8bede3.jpg" id="23_vm72l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bi5fs"]
 
@@ -611,8 +612,6 @@ shadow_mesh = SubResource("ArrayMesh_x02o5")
 size = Vector3(0.66095, 0.50293, 7.44235)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1l0tm"]
-albedo_texture = ExtResource("3_i6g32")
-metallic_specular = 0.0
 uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_mg4q0"]
@@ -633,6 +632,9 @@ points = PackedVector3Array(-9.84896, -9.84703, -5, 9.54118, 9.53931, 5, 9.54118
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_81klo"]
 points = PackedVector3Array(-9.84896, -9.84703, -5, 9.54118, 9.53931, 5, 9.54118, -9.53931, 5, 9.84896, 9.84703, -5, -9.54118, 9.53931, 5, 9.84896, -9.84703, -5, -9.84896, 9.84703, -5, -9.54118, -9.53931, 5)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7t8sx"]
+bg_color = Color(1, 1, 1, 0.654902)
+
 [node name="Game" type="Node3D"]
 script = ExtResource("1_wrm1d")
 
@@ -647,7 +649,7 @@ shadow_enabled = true
 environment = SubResource("Environment_a0tk4")
 
 [node name="Player" parent="." instance=ExtResource("3_wowpa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8376, 1.08672, 13.8945)
+transform = Transform3D(-0.25661, 0, -0.966515, 0, 1, 0, 0.966515, 0, -0.25661, 32.8376, 1.08672, 13.8945)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavigationMesh_wowpa")
@@ -1141,7 +1143,7 @@ shape = SubResource("ConvexPolygonShape3D_81klo")
 [node name="NPCS" type="Node3D" parent="."]
 
 [node name="Node3D" type="Node3D" parent="NPCS"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.42987, 1.20542, 1.8298)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.43, 1, 1.83)
 
 [node name="NPC" parent="NPCS/Node3D" instance=ExtResource("20_7t8sx")]
 
@@ -1157,9 +1159,156 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.64804, 1.042, -1.13633)
 [node name="Pair3" parent="NPCS" instance=ExtResource("22_mg4q0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.39457, 1.042, -4.66515)
 
-[node name="Police" parent="." node_paths=PackedStringArray("player") instance=ExtResource("23_mg4q0")]
+[node name="Police" parent="." node_paths=PackedStringArray("player", "locations", "game") instance=ExtResource("23_mg4q0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.8915, 0.964934, 16.3135)
 player = NodePath("../Player")
+locations = NodePath("../Police Locations")
+game = NodePath("..")
+
+[node name="Police Locations" type="Node3D" parent="."]
+
+[node name="Police Location 1" type="Marker3D" parent="Police Locations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.3867, 1, 15.5695)
+
+[node name="Police Location 2" type="Marker3D" parent="Police Locations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.1514, 1, 24.6388)
+
+[node name="Police Location 3" type="Marker3D" parent="Police Locations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.3765, 1, -17.0238)
+
+[node name="Police Location 4" type="Marker3D" parent="Police Locations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.614751, 1, -10.272)
+
+[node name="Police Location 5" type="Marker3D" parent="Police Locations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4104, 1, 33.8667)
+
+[node name="Police Location 6" type="Marker3D" parent="Police Locations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.8879, 1, -44.4027)
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 300.0
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Location 1" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2901, 1, 35.9108)
+
+[node name="Location 2" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3588, 1, -18.0598)
+
+[node name="Location 3" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.3175, 1, 13.2974)
+
+[node name="Location 4" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.808, 1, -30.587)
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="UI" type="Control" parent="." node_paths=PackedStringArray("game")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("23_22asu")
+game = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="UI"]
+position = Vector2(662, 317)
+scale = Vector2(1, 1.22761)
+texture = ExtResource("23_vm72l")
+
+[node name="Main Menu" type="Panel" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -216.5
+offset_right = 256.0
+offset_bottom = 216.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7t8sx")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Main Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Main Menu/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Play" type="Button" parent="UI/Main Menu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Play"
+
+[node name="Settings" type="Button" parent="UI/Main Menu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Settings"
+
+[node name="Quit" type="Button" parent="UI/Main Menu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Quit"
+
+[node name="Settings" type="Panel" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 320.0
+offset_top = 107.5
+offset_right = 320.0
+offset_bottom = 107.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="Score" type="Panel" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_right = 88.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="Time Left" type="Panel" parent="UI"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -130.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Pause" type="Panel" parent="UI"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Game Over" type="Panel" parent="UI"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer" to="UI" method="_on_timer_timeout"]
+[connection signal="pressed" from="UI/Main Menu/MarginContainer/VBoxContainer/Play" to="UI" method="_on_play_pressed"]
+[connection signal="pressed" from="UI/Main Menu/MarginContainer/VBoxContainer/Quit" to="UI" method="_on_quit_pressed"]

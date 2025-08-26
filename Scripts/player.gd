@@ -41,6 +41,8 @@ func _ready() -> void:
 	look_rotation.x = head.rotation.x
 
 func _unhandled_input(event: InputEvent) -> void:
+	if !game.playing:
+		return
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		capture_mouse()
 	if Input.is_key_pressed(KEY_ESCAPE):
@@ -86,6 +88,8 @@ func bob_head(time: float) -> Vector3:
 	
 ## interaction handler
 func handle_interactions() -> void:
+	if !game.playing:
+		return
 	interact_ui.hide()
 	if interacter.is_colliding():
 		var object = interacter.get_collider()

@@ -1,9 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://dji0gfeupob7v"]
 
-[ext_resource type="Texture2D" uid="uid://bfkff6kt24vq4" path="res://Assets/close-up-mixture-clay-powder.jpg" id="1_ci6au"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7t8sx"]
+load_path = "res://.godot/imported/close-up-mixture-clay-powder.jpg-862bc2f99f08480a235299e1bf754918.s3tc.ctex"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26yhd"]
-albedo_texture = ExtResource("1_ci6au")
+albedo_texture = SubResource("CompressedTexture2D_7t8sx")
 metallic_specular = 0.0
 uv1_triplanar = true
 
