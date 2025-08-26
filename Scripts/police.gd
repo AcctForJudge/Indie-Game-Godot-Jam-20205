@@ -9,7 +9,7 @@ extends CharacterBody3D
 var device: Device
 var target_pos: Vector3
 var speed: float = 10.0
-
+var count := 0
 const init_text := """I hate people who use DuckDuckGo as their search engine.
 I need you to find as many of them as possible at the Cafe and bring their devices to me."""
 
@@ -26,12 +26,16 @@ const bich_ko_text := "I believe I gave you an order. Or do you wanna get arrest
 
 func _ready() -> void:
 	label.text = init_text
-	text_timer.start()
 	target_pos = global_position
+
 
 func _physics_process(delta: float) -> void:
 	if !game.playing:
 		return
+	if count == 0:
+		text_timer.start()
+		canvas_layer.show()
+		count += 1
 	if global_position != target_pos:
 		nav_agent.target_position = target_pos
 		var dir	:= Vector3.ZERO

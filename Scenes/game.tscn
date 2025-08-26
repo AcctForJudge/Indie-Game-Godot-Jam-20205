@@ -1211,6 +1211,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("23_22asu")
 game = NodePath("..")
 
@@ -1267,19 +1268,23 @@ size_flags_vertical = 3
 text = "Quit"
 
 [node name="Settings" type="Panel" parent="UI"]
+visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 320.0
-offset_top = 107.5
-offset_right = 320.0
-offset_bottom = 107.5
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -412.5
+offset_top = -218.5
+offset_right = 412.5
+offset_bottom = 218.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 4
 
 [node name="Score" type="Panel" parent="UI"]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -1290,6 +1295,7 @@ offset_bottom = 40.0
 grow_horizontal = 2
 
 [node name="Time Left" type="Panel" parent="UI"]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -1299,16 +1305,21 @@ offset_bottom = 40.0
 grow_horizontal = 0
 
 [node name="Pause" type="Panel" parent="UI"]
-layout_mode = 1
+visible = false
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Game Over" type="Panel" parent="UI"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer" to="UI" method="_on_timer_timeout"]
 [connection signal="pressed" from="UI/Main Menu/MarginContainer/VBoxContainer/Play" to="UI" method="_on_play_pressed"]
+[connection signal="pressed" from="UI/Main Menu/MarginContainer/VBoxContainer/Settings" to="UI" method="_on_settings_pressed"]
 [connection signal="pressed" from="UI/Main Menu/MarginContainer/VBoxContainer/Quit" to="UI" method="_on_quit_pressed"]

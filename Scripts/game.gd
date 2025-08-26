@@ -17,8 +17,6 @@ func _ready():
 		npc.game = self
 		
 	
-
-
 func _on_timer_timeout() -> void:
 	playing = false
 	

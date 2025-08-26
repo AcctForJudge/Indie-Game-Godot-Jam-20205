@@ -88,8 +88,6 @@ func bob_head(time: float) -> Vector3:
 	
 ## interaction handler
 func handle_interactions() -> void:
-	if !game.playing:
-		return
 	interact_ui.hide()
 	if interacter.is_colliding():
 		var object = interacter.get_collider()
