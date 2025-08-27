@@ -8,4 +8,4 @@
 [node name="NPC" parent="." instance=ExtResource("1_yil20")]
 
 [node name="Laptop" parent="." instance=ExtResource("2_8j427")]
-transform = Transform3D(-0.0361554, 0, 0.999346, 0, 1, 0, -0.999346, 0, -0.0361554, -1.53987, 0.396912, 0)
+transform = Transform3D(-0.0361554, 0, 0.999346, 0, 1, 0, -0.999346, 0, -0.0361554, -1.5, 0.5, 0)

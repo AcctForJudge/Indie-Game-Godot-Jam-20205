@@ -144,11 +144,13 @@ shadow_mesh = SubResource("ArrayMesh_4ynu6")
 [node name="door-rotate-round-a" type="Node3D" parent="door-rotate-round-a2"]
 
 [node name="door" type="MeshInstance3D" parent="door-rotate-round-a2/door-rotate-round-a"]
-transform = Transform3D(1, 0, -3.8754e-16, 0, 1, 0, 3.8754e-16, 0, 1, 0, 0, 0)
+transform = Transform3D(-0.173647, 0, -0.984808, 0, 1, 0, 0.984808, 0, -0.173647, 0, 0, 0)
 mesh = SubResource("ArrayMesh_kqulg")
 skeleton = NodePath("")
 
 [node name="Door" type="StaticBody3D" parent="door-rotate-round-a2/door-rotate-round-a/door"]
+collision_layer = 15
+collision_mask = 15
 script = ExtResource("1_p0e35")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="door-rotate-round-a2/door-rotate-round-a/door/Door"]

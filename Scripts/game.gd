@@ -79,3 +79,4 @@ func _on_ui_play_again() -> void:
 	$"Door/door-rotate-round-a2/door-rotate-round-a/door/Door".interact()
 	for child in $NPCS.get_children():
 		child.queue_free()
+		

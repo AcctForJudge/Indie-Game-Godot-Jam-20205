@@ -11,3 +11,7 @@ func interact() -> void:
 	else:
 		anim_player.play("close")
 		opened = false
+
+func open_n_close()->void:
+	if not opened:
+		anim_player.play("open-and-close")

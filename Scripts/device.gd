@@ -3,7 +3,6 @@ class_name Device
 extends CharacterBody3D
 
 @export var npc_owner: NPC
-@export var player: Player
 
 var is_ddg: bool = false
 var captured: bool = false
@@ -13,6 +12,7 @@ var is_showing: bool = false
 @onready var label: Label = $SubViewport/Panel/Label
 @onready var surface: MeshInstance3D = $surface
 @onready var sprite_2d: Sprite2D = $SubViewport/Panel/Label/Sprite2D
+@onready var player: Player = $"../../../Player"
 
 func _ready():
 	var num = randi() % 100 + 1
@@ -28,6 +28,7 @@ func _ready():
 	# Retrieve the texture and set it to the viewport quad.
 	surface.material_override.albedo_texture = viewport.get_texture()
 	show_sprite.start(randi() % 5 + 1)
+	npc_owner = get_parent().get_child(0)
 	printt(self, is_ddg)
 	
 func _physics_process(delta: float) -> void:
@@ -35,7 +36,7 @@ func _physics_process(delta: float) -> void:
 		global_position = player.get_device().global_position
 		rotation = player.rotation
 	else:
-		if !is_on_floor():
+		if !is_on_floor() and npc_owner.velocity.length() < 0.1:
 			velocity += get_gravity() * delta
 		move_and_slide()
 
