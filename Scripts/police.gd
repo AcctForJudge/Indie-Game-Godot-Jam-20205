@@ -12,6 +12,9 @@ var device: Device
 var target_pos: Vector3
 var speed: float = 10.0
 var count := 0
+var init_pos:Vector3 
+var init_rot: Vector3
+
 const init_text := """I hate people who use DuckDuckGo as their search engine.
 I need you to find as many of them as possible at the Cafe and bring their devices to me."""
 
@@ -29,7 +32,8 @@ const bich_ko_text := "I believe I gave you an order. Or do you wanna get arrest
 func _ready() -> void:
 	label.text = init_text
 	target_pos = global_position
-
+	init_pos = global_position
+	init_rot = global_rotation
 
 func _physics_process(delta: float) -> void:
 	if !game.playing:
@@ -60,10 +64,14 @@ func interact():
 			label.text = good_text
 			player.ddgs_captured += 1
 			count_increased.emit()
+			npc.get_parent().queue_free()
 		else:
 			label.text = bad_text
-			# game over function
-		npc.get_parent().queue_free()
+			npc.get_parent().queue_free()
+			await get_tree().create_timer(2).timeout
+			game.game_over()
+			$"../Timer".stop()
+			$"../Timer".timeout.emit()
 	else:
 		label.text = bich_ko_text
 
@@ -71,6 +79,15 @@ func interact():
 func _on_text_timer_timeout() -> void:
 	player.can_move = true
 	canvas_layer.hide()
-	target_pos = locations.get_children().pick_random().global_position
+	if count != 0:
+		target_pos = locations.get_children().pick_random().global_position
 	
 	
+func reset():
+	global_position = init_pos
+	nav_agent.target_position = global_position 
+	global_rotation = init_rot
+	count = 0 
+	label.text = init_text
+	text_timer.stop()
+	text_timer.start()

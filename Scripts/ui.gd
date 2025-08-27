@@ -1,5 +1,7 @@
 extends Control
 
+signal play_again
+
 @export var game: Game
 @export var player: Player
 @export var police: Police
@@ -25,8 +27,6 @@ func _on_timer_timeout() -> void:
 	settings.hide()
 	game_over.show()
 	bg.show()
-	
-	game.playing = false
 
 func _process(delta: float) -> void:
 	time_left_label.text = "Time Left: %ds" % timer.time_left
@@ -53,7 +53,7 @@ func _on_settings_pressed() -> void:
 	settings.show()
 	game_over.hide()
 	bg.show()
-
+	
 
 func _on_police_count_increased() -> void:
 	score_label.text = "Devices Captured: %d" % player.ddgs_captured
@@ -70,3 +70,15 @@ func _on_pause_pressed() -> void:
 	police.canvas_layer.hide()
 	game.playing = false
 	get_tree().paused = true
+
+
+func _on_replay_pressed() -> void:
+	main_menu.hide()
+	score.show()
+	time_left.show()
+	pause.show()
+	settings.hide()
+	game_over.hide()
+	bg.hide()
+	get_tree().paused = false
+	play_again.emit()

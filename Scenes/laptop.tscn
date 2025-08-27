@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=4 uid="uid://7aavydtfg5th"]
 
 [ext_resource type="Script" uid="uid://d4fvf8w0xdd4s" path="res://Scripts/device.gd" id="1_63bx0"]
-[ext_resource type="Texture2D" uid="uid://o05gn3djfldh" path="res://Assets/Pictures/2025-08-24 11.05.47 duckduckgo.com e821ce8bede3.jpg" id="2_bqs7m"]
+[ext_resource type="Texture2D" uid="uid://o05gn3djfldh" path="res://Assets/Pictures/duckduckgo.jpg" id="2_bqs7m"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mucmn"]
 resource_name = "metalDark"
@@ -107,7 +107,8 @@ albedo_texture = SubResource("ViewportTexture_gwgrw")
 resource_local_to_scene = true
 size = Vector2(0.55, 0.33)
 
-[node name="Laptop" type="StaticBody3D"]
+[node name="Laptop" type="CharacterBody3D"]
+collision_layer = 5
 script = ExtResource("1_63bx0")
 
 [node name="laptop(Clone)" type="MeshInstance3D" parent="."]

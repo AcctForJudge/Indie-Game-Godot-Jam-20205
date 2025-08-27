@@ -22,7 +22,9 @@ var is_holding := false
 var can_move := false
 var device: Device
 var ddgs_captured : int = 0
-
+var been_punched : int = 0
+var init_pos: Vector3
+var init_rot: Vector3
 
 const bobf := 2
 const boba := 0.1
@@ -36,9 +38,19 @@ const boba := 0.1
 @onready var device_position: Marker3D = $"Device Position"
 @onready var game: Node3D = $".."
 
+func reset():
+	can_move = false
+	is_holding = false
+	time = 0.0
+	ddgs_captured = 0
+	been_punched = 0
+	global_position = init_pos
+	global_rotation = init_rot
 func _ready() -> void:
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
+	init_pos = global_position
+	init_rot = global_rotation
 
 func _unhandled_input(event: InputEvent) -> void:
 	if !game.playing:
