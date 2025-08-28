@@ -29,7 +29,7 @@ func _ready():
 	surface.material_override.albedo_texture = viewport.get_texture()
 	show_sprite.start(randi() % 5 + 1)
 	npc_owner = get_parent().get_child(0)
-	printt(self, is_ddg)
+	#printt(self, is_ddg)
 	
 func _physics_process(delta: float) -> void:
 	if captured:
@@ -42,12 +42,12 @@ func _physics_process(delta: float) -> void:
 
 func interact():
 	if !captured:
-		npc_owner._interact()
 		captured = true
 		if player.is_holding:
 			player.device.captured = false
 		player.is_holding = true
 		player.device = self
+		npc_owner._interact()
 		
 
 func _on_show_sprite_timeout() -> void:

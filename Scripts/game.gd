@@ -43,9 +43,10 @@ func game_over():
 	playing = false
 	player.release_mouse()
 	
+	
 func rate_score(s: int, t: float) -> String:
 	# 1 ddg captured per 25s, not been punched
-	var rate = 15 # 1 per 25s
+	var rate = 35 # 1 per 35s
 	var ideal: int = int(timer.wait_time / rate * 100 ) / (t + 1)
 	
 	if s >= 0.9 * ideal:
@@ -76,7 +77,5 @@ func _on_ui_play_again() -> void:
 	player.reset()
 	player.capture_mouse()
 	police.reset()
-	$"Door/door-rotate-round-a2/door-rotate-round-a/door/Door".interact()
-	for child in $NPCS.get_children():
-		child.queue_free()
-		
+	$"Door/door-rotate-round-a2/door-rotate-round-a/door/Door".close()
+	$Spawns.reset()

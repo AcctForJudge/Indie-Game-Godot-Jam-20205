@@ -1,28 +1,23 @@
 [gd_scene load_steps=6 format=3 uid="uid://bah0gexectnb5"]
 
 [ext_resource type="Script" uid="uid://ctloclmkxwknh" path="res://Scripts/npc.gd" id="1_acqhf"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t8sx"]
-albedo_color = Color(1, 1, 0, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_acqhf"]
-resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_7t8sx")
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_81klo"]
+[ext_resource type="CapsuleMesh" uid="uid://cl330obf4cf6l" path="res://Resources/npc.tres" id="2_g6unj"]
+[ext_resource type="ArrayOccluder3D" uid="uid://c0sl0g2a2aij7" path="res://Resources/npc.occ" id="2_xxsvc"]
+[ext_resource type="Shape3D" uid="uid://cmc23m0dhshpr" path="res://Resources/npc_col.tres" id="3_h1ryf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tgy6u"]
 
 [node name="NPC" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent", "mesh")]
+collision_layer = 4
 script = ExtResource("1_acqhf")
 nav_agent = NodePath("NavigationAgent3D")
 mesh = NodePath("MeshInstance3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_acqhf")
+mesh = ExtResource("2_g6unj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("CapsuleShape3D_81klo")
+shape = ExtResource("3_h1ryf")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 
@@ -43,6 +38,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.689242, 0)
 target_position = Vector3(0, 0, -3)
 collision_mask = 8
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="."]
+occluder = ExtResource("2_xxsvc")
 
 [connection signal="timeout" from="shock" to="." method="_on_shock_timeout"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

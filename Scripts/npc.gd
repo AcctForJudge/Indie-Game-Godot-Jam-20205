@@ -1,12 +1,13 @@
 class_name NPC
 extends CharacterBody3D
 
+signal queue_freed(look_pos: Vector3)
 # exports
 @export var nav_agent: NavigationAgent3D
 @export var mesh: MeshInstance3D
 # vars
 var is_angry := false
-var speed := 5.0
+var speed := 10.0
 var device: Device
 var look_dir: Vector3
 var init_dest: Vector3
@@ -33,10 +34,9 @@ func _process(delta: float) -> void:
 		nav_agent.target_position = player.global_position
 	else:
 		device.global_position = marker_3d.global_position
-		device.look_at(Vector3(global_position.x, 1.5, global_position.z))
 		device.global_rotation = global_rotation
 	dir = (nav_agent.get_next_path_position() - global_position).normalized()
-	velocity = dir * speed
+	velocity = lerp(velocity, speed * dir, delta)
 	
 	look_at(Vector3(dir.x, 1.0, dir.z))
 	if init_dest.distance_to(global_position) < 1:
@@ -53,6 +53,7 @@ func _process(delta: float) -> void:
 	move_and_slide()
 	
 func _interact() -> void:
+	device.global_position = player.get_device().global_position
 	shock.start()
 	material_override.albedo_color = Color.CORAL
 	mesh.material_override = material_override
@@ -63,7 +64,6 @@ func _on_shock_timeout() -> void:
 	material_override.albedo_color = Color.RED
 	mesh.material_override = material_override
 
-var interacted_with_door = false
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if is_angry:
 		if (body is Player):
@@ -80,4 +80,5 @@ func on_capturing_player():
 	player.is_holding = false
 	player.been_punched += 1
 	print("Captured")
+	queue_freed.emit(look_dir)
 	get_parent().queue_free()

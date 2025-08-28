@@ -46,9 +46,10 @@ func _physics_process(delta: float) -> void:
 		nav_agent.target_position = target_pos
 		var dir	:= Vector3.ZERO
 		dir = (nav_agent.get_next_path_position() - global_position).normalized()
-		velocity = velocity.lerp(dir * speed, delta)
+		velocity = dir * speed
 	if text_timer.time_left > 0:
 		canvas_layer.show()
+	look_at(Vector3.ZERO)
 	move_and_slide()
 
 func interact():
@@ -64,6 +65,7 @@ func interact():
 			label.text = good_text
 			player.ddgs_captured += 1
 			count_increased.emit()
+			npc.queue_freed.emit(npc.look_dir)
 			npc.get_parent().queue_free()
 		else:
 			label.text = bad_text
