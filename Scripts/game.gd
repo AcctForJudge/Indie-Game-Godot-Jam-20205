@@ -13,6 +13,7 @@ var init:= true
 @onready var rating_shower_2: Label = $"UI/Game Over/MarginContainer/VBoxContainer/Rating/RatingShower2"
 @onready var score_label: Label = $UI/Score/Label
 @onready var police: Police = $Police
+@onready var camera_3d: Camera3D = $Camera3D
 
 
 func _ready():
@@ -32,6 +33,7 @@ func _on_play_pressed() -> void:
 	if init:
 		timer.start()
 		init = false
+	player.capture_mouse()
 		
 func game_over():
 	var time_left = timer.time_left
@@ -42,7 +44,7 @@ func game_over():
 	rating_shower_2.text = rate_score(score, time_left)
 	playing = false
 	player.release_mouse()
-	
+
 	
 func rate_score(s: int, t: float) -> String:
 	# 1 ddg captured per 25s, not been punched

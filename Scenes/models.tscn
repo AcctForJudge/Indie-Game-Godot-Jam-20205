@@ -1,4 +1,4 @@
-[gd_scene load_steps=158 format=4 uid="uid://d2niv8yc7y58w"]
+[gd_scene load_steps=159 format=4 uid="uid://d2niv8yc7y58w"]
 
 [ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/kenney_building-kit/Models/GLB format/Textures/colormap.png" id="1_5gxby"]
 [ext_resource type="PackedScene" uid="uid://ck1g4vfw33uc0" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenBar.glb" id="2_6acid"]
@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://7g2nfl5ggvnf" path="res://Assets/kenney_furniture-kit/GLTF format/computerMouse.glb" id="24_mhgmk"]
 [ext_resource type="PackedScene" uid="uid://cjy2ifpjfs4dp" path="res://Assets/kenney_furniture-kit/GLTF format/computerKeyboard.glb" id="25_6vnqo"]
 [ext_resource type="PackedScene" uid="uid://jpajwsg0f25l" path="res://Assets/kenney_furniture-kit/GLTF format/ceilingFan.glb" id="26_eb2xj"]
+[ext_resource type="PackedScene" uid="uid://ba8gs2ngq0smd" path="res://Assets/kenney_furniture-kit/GLTF format/lampSquareCeiling.glb" id="31_0lqyk"]
 [ext_resource type="PackedScene" uid="uid://cknrncvyk6b12" path="res://Assets/kenney_furniture-kit/GLTF format/trashcan.glb" id="34_3xycm"]
 [ext_resource type="PackedScene" uid="uid://cev8dp1s7qk7s" path="res://Assets/kenney_furniture-kit/GLTF format/plantSmall1.glb" id="39_oqcq2"]
 [ext_resource type="PackedScene" uid="uid://07ddb2rwe7vg" path="res://Assets/kenney_furniture-kit/GLTF format/plantSmall2.glb" id="40_mh0l7"]
@@ -2029,3 +2030,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.12756, 0, -11.1058)
 
 [node name="plantSmall3" parent="furniture/Plants" instance=ExtResource("41_fkhth")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.49388, 0, -11.0799)
+
+[node name="lampRoundFloor" parent="furniture" instance=ExtResource("20_lj8le")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.311826, 0, -12.7115)
+
+[node name="lampRoundTable" parent="furniture" instance=ExtResource("21_p28k7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0575636, 0, -12.7433)
+
+[node name="lampSquareCeiling" parent="furniture" instance=ExtResource("31_0lqyk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.179887, 0, -12.7356)

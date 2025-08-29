@@ -27,6 +27,7 @@ func _on_timer_timeout() -> void:
 	settings.hide()
 	game_over.show()
 	bg.show()
+	game.camera_3d.make_current()
 
 func _process(delta: float) -> void:
 	time_left_label.text = "Time Left: %ds" % timer.time_left
@@ -35,6 +36,10 @@ func _on_quit_pressed() -> void:
 	get_tree().quit()
 
 func _on_play_pressed() -> void:
+	# for trailer
+	#score.hide()
+	#time_left.hide()
+	#pause.hide()
 	main_menu.hide()
 	score.show()
 	time_left.show()
@@ -44,15 +49,17 @@ func _on_play_pressed() -> void:
 	bg.hide()
 	game.playing = true
 	get_tree().paused = false
+	player.cam.make_current()
 
 func _on_settings_pressed() -> void:
 	main_menu.hide()
 	score.hide()
 	time_left.hide()
-	pause.hide()
+	pause.show()
 	settings.show()
 	game_over.hide()
-	bg.show()
+	game.camera_3d.make_current()
+	#bg.show()
 	
 
 func _on_police_count_increased() -> void:
@@ -66,10 +73,11 @@ func _on_pause_pressed() -> void:
 	pause.hide()
 	settings.hide()
 	game_over.hide()
-	bg.show()
+	#bg.show()
 	police.canvas_layer.hide()
 	game.playing = false
 	get_tree().paused = true
+	game.camera_3d.make_current()
 
 
 func _on_replay_pressed() -> void:

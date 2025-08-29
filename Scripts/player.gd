@@ -33,10 +33,11 @@ const boba := 0.1
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var interacter: RayCast3D = $Head/Camera3D/RayCast3D
-@onready var interact_ui: CanvasLayer = $CanvasLayer
+@onready var interact_ui: Panel = $CanvasLayer/Panel
 @onready var cam: Camera3D = $Head/Camera3D
 @onready var device_position: Marker3D = $"Device Position"
 @onready var game: Node3D = $".."
+@onready var pointer: Label = $CanvasLayer/Pointer
 
 func reset():
 	can_move = false
@@ -46,6 +47,8 @@ func reset():
 	been_punched = 0
 	global_position = init_pos
 	global_rotation = init_rot
+	
+	
 func _ready() -> void:
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
@@ -55,6 +58,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if !game.playing:
 		return
+		
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		capture_mouse()
 	if Input.is_key_pressed(KEY_ESCAPE):
@@ -65,7 +69,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if !game.playing:
+		pointer.hide()
 		return
+
+	pointer.show()
 	time += delta * velocity.length() * float(is_on_floor())
 	if not is_on_floor():
 		velocity += get_gravity() * delta

@@ -1,4 +1,4 @@
-[gd_scene load_steps=100 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=107 format=4 uid="uid://5j7cp6blyyn3"]
 
 [ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_7t8sx"]
@@ -411,6 +411,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xud3g")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mg4q0"]
+albedo_color = Color(0.643137, 0.52549, 0.560784, 1)
+
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xud3g"]
 points = PackedVector3Array(-1, 0, -1, -1, 0.1, -1, 1, 0, -1, -1, 0, 1, -1, 0.1, 1, 1, 0.1, -1, 1, 0, 1, 1, 0.1, 1)
 
@@ -611,6 +614,72 @@ shadow_mesh = SubResource("ArrayMesh_x02o5")
 [sub_resource type="BoxShape3D" id="BoxShape3D_quo5f"]
 size = Vector3(0.66095, 0.678711, 7.44235)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gsvrn"]
+resource_name = "lamp"
+albedo_color = Color(1, 0.961075, 0.790731, 1)
+emission_enabled = true
+emission = Color(1, 0.960784, 0.792157, 1)
+rim_tint = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ib5ts"]
+resource_name = "metal"
+albedo_color = Color(0.875925, 0.917687, 0.925891, 1)
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_kbgsl"]
+_surfaces = [{
+"aabb": AABB(0, 0, -0.12, 0.12, 0.15, 0.12),
+"format": 34896613377,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAQAAAAQAAwABAAQAAgAFAAAAAAAFAAYABQACAAcABgAFAAcACAAHAAIABwAIAAQACAACAAkAAwAJAAIACgAIAAkABAAIAAoABgAJAAMACQAGAAoAAwAEAAsACgALAAQACwAMAAMADAALAAoADQAKAAYACgANAAwABgAHAA0ADAANAAcAAwAOAAYADgADAAwABgAOAAAABAAPAAcABwAPAAwADwAEAAAADAAPAA4ADwAAAA4A"),
+"name": "lamp",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("ldP//2ksAACV0///ldMAAJXTAACV0wAAaSz//5XTAAD///////8AAJXTAABpLAAAaSwAAGksAAD//wAAAAAAAP//AAD//wAAaSwAAJXTAAAAAAAA//8AAAAA/////wAAAAD//wAAAAAAAAAAAAAAAGks//9pLAAA/////wAAAAA=")
+}, {
+"aabb": AABB(0.0208192, 0.025, -0.0991808, 0.0783616, 0.205, 0.0783616),
+"format": 34896613377,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAwAEAAIAAgAEAAUABQAEAAMAAAAGAAMAAwAGAAUABgAAAAcABQAGAAcAAgAIAAAABQAIAAIACQAAAAgACQAHAAAACAAFAAoACgAJAAgABQAHAAsACwAKAAUABwAJAAwADAAJAAoADQALAAcACgALAA0ADAAOAAcABwAOAA0ADQAOAAwACgAPAAwADAAPAA0ADQAPAAoA"),
+"name": "metal",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("o50F56OdAACjnQAAo50AAFtiAACjnQAAo50AAFtiAABbYgAAW2IAAFtiBedbYgAAo50F51tiAAD//wXnAAAAAFtiBeejnQAA//8F5///AAAAAAXn//8AAAAABecAAAAA////////AAAAAP//AAAAAP////8AAAAAAAD/////AAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_mg4q0"]
+resource_name = "lampSquareCeiling_Mesh lampSquareCeiling"
+_surfaces = [{
+"aabb": AABB(0, 0, -0.12, 0.12, 0.15, 0.12),
+"attribute_data": PackedByteArray("NBYAAMppAADKaReaNBYXmsrpAADK6ReaNJYXmjSWAADKaQAAymkXmjQWF5o0FgAA/38Xmv9/0R40lrSE//8XmjSWNDTK6bSE///RHsrpNDQAAAAA/38AAP9/F5oAABea//8AAP//F5r/fxea/38AAP9/AAD/fxeaAAAXmgAAAAD/f9Ee/38XmsppNDQAANEeymm0hDQWNDQAABeaNBa0hP//F5r/fxea/38AAP//AADK6ReaNJYXmjSWAADK6QAA"),
+"format": 34896613399,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAAOAA0ADgARAA8ADQASABAAEQATAA8AEgATABAAEgAPABMAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAdAB4AHgAfABwAIAAhACIAIgAjACAAJAAiACEAIgAlACMAIQAmACQAJQAnACMAJgAnACQAJgAjACcAKAApACoAKgArACgALAAtAC4ALgAvACwA"),
+"material": SubResource("StandardMaterial3D_gsvrn"),
+"name": "lamp",
+"primitive": 3,
+"uv_scale": Vector4(9.44882, 9.81102, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("ldP//2ks/7+V0///ldP/v5XTAACV0/+/ldMAAGks/7+V0///aSwAgJXTAABpLACAaSwAAGksAIBpLP//aSwAgGks//+V0///aSwAAJXT//+V0wAAldP//5XT//+V0///AAD//////78AAP//AAD/v2ks//+V0/+//////////79pLP//aSz/v5XT//+V0/+//////wAA/7+V0///aSz/vwAA//8AAP+/AAD//////78AAAAA////vwAAAAAAAP+/////////AID//wAA//8AgAAAAAD//wCAAAD/////AIAAAP//AAD//wAAAAAAAP////8AAAAA////////AAD//wAAAAAAAP//AAAAAP////9pLAAAaSz/////AAAAAP//aSwAAJXT//+V0wAAaSz/////AAD/////ldMAAJXT/////wAAAAD/v///AAD///+//////////7//////AAD/v2ksAABpLP+/aSwAAJXT/79pLP//ldP/v2ks//9pLP+//3////9/////f////3////9/////f////3////9/////f////3////9/////f///////f////3////9/////f////3////9/////f////3//f////3////9/////f////3////9/////f////3////9/////f////3////9/////f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA")
+}, {
+"aabb": AABB(0.0208192, 0.025, -0.0991808, 0.0783616, 0.205, 0.0783616),
+"attribute_data": PackedByteArray("I9mDDCPZP4C4wT+AuMGDDNsmgwxGPoMMRj4/gNsmP4DbJq1kRj6tZEY+B3DbJgdwAAAAACFlAAAhZYMMAACDDP//AAD//4MM3ZqDDN2aAAD//92C3Zrdgt2a11H//9dRIWXXUSFl3YJGPq1kAADXUUY+B3DbJq1kAADdgtsmB3BGPoMMRj4/gNsmP4DbJoMMIWUAACFlgwwAAIMMAAAAAP//gwzdmoMM3ZoAAP//AAAj2T+AuME/gLjBgwwj2YMM"),
+"format": 34896613399,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAaABkAGgAdABsAGQAeABwAHQAfABsAHgAfABwAHgAbAB8AIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwA"),
+"material": SubResource("StandardMaterial3D_ib5ts"),
+"name": "metal",
+"primitive": 3,
+"uv_scale": Vector4(7.80951, 16.1102, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("o50F56OdAICjnQAAo50AgFtiAACjnQCAW2IF56OdAIBbYgXnW2L/v1tiBeejnf+/W2IAAKOd/79bYgAAW2L/v6OdAABbYv//W2IAAFti//9bYgAAo53//6OdAACjnf//AAD//wAA/78AAP//////vwAABef///+/AAAF5wAA/7////////8AgP//Bef//wCAAAAF5///AIAAAP////8AgP////////+/AAD//////78AAP//AAD/v/////8AAP+/AAAF5wAA//8AAAXn/////1tiBedbYv////8F5wAA//9bYgXno53//6OdBedbYv////8F5/////+jnQXno53//1tiBedbYv//W2IAAFti//+jnQAAW2L//6OdBedbYv//AAD//wAA//8AAAXnAAD/////BecAAP///////wAA/////wXnAAD/v///Bef///+//////////7//////AAD/v6OdAABbYv+/o50AAKOd/7+jnQXno53/v6OdBedbYv+//3////9/////f////3////9/////f////3////9/////f/8//3//P/9//z//f/8//3////9/////f////3////9/////f////3////9///////9/////f////3////9//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_kbgsl")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p2j3o"]
 resource_name = "wood"
 albedo_color = Color(0.952921, 0.798667, 0.660025, 1)
@@ -674,6 +743,10 @@ points = PackedVector3Array(-9.84896, -9.84703, -5, 9.54118, 9.53931, 5, 9.54118
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7t8sx"]
 bg_color = Color(1, 1, 1, 0.654902)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mg4q0"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vm72l"]
 
 [node name="Game" type="Node3D"]
 script = ExtResource("1_wrm1d")
@@ -922,6 +995,7 @@ shape = SubResource("ConvexPolygonShape3D_ro72u")
 transform = Transform3D(2.45, 0, 0, 0, 0.2, 0, 0, 0, 3.9, 0.5, 0.001, 0)
 mesh = SubResource("ArrayMesh_uit43")
 skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_mg4q0")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/Cafe/Floor/floor"]
 
@@ -932,6 +1006,7 @@ shape = SubResource("ConvexPolygonShape3D_xud3g")
 transform = Transform3D(2.45, 0, 0, 0, 0.2, 0, 0, 0, 3.9, -4.4, 0.001, 0)
 mesh = SubResource("ArrayMesh_uit43")
 skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_mg4q0")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/Cafe/Floor/floor2"]
 
@@ -1096,38 +1171,77 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.560066, 0, 0)
 
 [node name="lampRoundTable" parent="NavigationRegion3D/Cafe/lights" instance=ExtResource("19_lmoi6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, 0)
+visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="NavigationRegion3D/Cafe/lights/lampRoundTable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+light_energy = 0.5
+omni_attenuation = 1.67
 omni_shadow_mode = 0
 
 [node name="lampRoundTable2" parent="NavigationRegion3D/Cafe/lights" instance=ExtResource("19_lmoi6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, 1.5)
+visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="NavigationRegion3D/Cafe/lights/lampRoundTable2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+light_energy = 0.5
+omni_attenuation = 1.67
 omni_shadow_mode = 0
 
 [node name="lampRoundTable3" parent="NavigationRegion3D/Cafe/lights" instance=ExtResource("19_lmoi6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, 3)
+visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="NavigationRegion3D/Cafe/lights/lampRoundTable3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+light_energy = 0.5
+omni_attenuation = 1.67
 omni_shadow_mode = 0
 
 [node name="lampRoundTable4" parent="NavigationRegion3D/Cafe/lights" instance=ExtResource("19_lmoi6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, -1.5)
+visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="NavigationRegion3D/Cafe/lights/lampRoundTable4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+light_energy = 0.5
+omni_attenuation = 1.67
 omni_shadow_mode = 0
 
 [node name="lampRoundTable5" parent="NavigationRegion3D/Cafe/lights" instance=ExtResource("19_lmoi6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.691, -3)
+visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="NavigationRegion3D/Cafe/lights/lampRoundTable5"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0623031, 0.23002, -0.0597117)
+light_energy = 0.5
+omni_attenuation = 1.67
 omni_shadow_mode = 0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="NavigationRegion3D/Cafe/lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.11733, 0)
+shadow_enabled = true
+shadow_caster_mask = 4294966783
+omni_range = 11.7806
+
+[node name="lampSquareCeiling(Clone)" type="MeshInstance3D" parent="NavigationRegion3D/Cafe/lights"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.1, 2.04, 0.1)
+layers = 512
+mesh = SubResource("ArrayMesh_mg4q0")
+skeleton = NodePath("")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="NavigationRegion3D/Cafe/lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.68374, 2.11733, 0)
+shadow_enabled = true
+shadow_caster_mask = 4294966783
+omni_range = 11.7806
+
+[node name="lampSquareCeiling(Clone)2" type="MeshInstance3D" parent="NavigationRegion3D/Cafe/lights"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -3.72617, 2.04535, 0.0901478)
+layers = 512
+mesh = SubResource("ArrayMesh_mg4q0")
+skeleton = NodePath("")
 
 [node name="Tables" type="Node3D" parent="NavigationRegion3D/Cafe"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.245717, 0.05, 0)
@@ -1236,30 +1350,35 @@ shape = SubResource("ConvexPolygonShape3D_81klo")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0644484, 0.0268774, 0.0509515)
+visible = false
 vertices = PackedVector3Array(8.45364, 0, 2.12733, 8.18596, 0, 10.6997, 7.28513, 0, 10.7725, 7.56574, 0, 2.19091)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
 
 [node name="NavigationObstacle3D5" type="NavigationObstacle3D" parent="NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0934038, 0.0268774, -10.4216)
+visible = false
 vertices = PackedVector3Array(8.45364, 0, 2.12733, 8.18596, 0, 10.6997, 7.28513, 0, 10.7725, 7.56574, 0, 2.19091)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
 
 [node name="NavigationObstacle3D2" type="NavigationObstacle3D" parent="NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0644484, 0.0268774, 0.0509515)
+visible = false
 vertices = PackedVector3Array(7.03704, 0, 10.8663, -15.0865, 0, 10.6861, -15.4533, 0, 9.38755, 7.13096, 0, 9.53146)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
 
 [node name="NavigationObstacle3D3" type="NavigationObstacle3D" parent="NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0644484, 0.0268774, 0.0509515)
+visible = false
 vertices = PackedVector3Array(-13.8496, 0, 9.33813, -15.3569, 0, 9.38299, -14.7656, 0, -7.9351, -13.9155, 0, -8.17447)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
 
 [node name="NavigationObstacle3D4" type="NavigationObstacle3D" parent="NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0644484, 0.0268774, 0.0509515)
+visible = false
 vertices = PackedVector3Array(-13.9172, 0, -8.08356, 8.33996, 0, -8.46044, 8.4632, 0, -7.63286, -13.8787, 0, -7.37416)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
@@ -1327,7 +1446,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4104, 1, 33.8667)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.8879, 1, -44.4027)
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 30.0
+wait_time = 300.0
 one_shot = true
 
 [node name="Spawns" type="Node3D" parent="." node_paths=PackedStringArray("npcs")]
@@ -1760,6 +1879,21 @@ text = "Replay"
 layout_mode = 2
 size_flags_vertical = 3
 text = "Quit"
+
+[node name="BarStaff" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0737, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BarStaff"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.353182, 0.910222, 5.02827)
+mesh = SubResource("CapsuleMesh_mg4q0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BarStaff"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.726072, 1, 2)
+mesh = SubResource("CapsuleMesh_vm72l")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.623776, 0.250374, -0.740417, 0.0245311, 0.940567, 0.338722, 0.781218, -0.229449, 0.580561, -12.7284, 4.39837, 7.70967)
+current = true
 
 [connection signal="count_increased" from="Police" to="UI" method="_on_police_count_increased"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

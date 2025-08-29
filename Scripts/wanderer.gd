@@ -20,6 +20,8 @@ func _process(delta: float) -> void:
 	dir = (nav_agent.get_next_path_position() - global_position).normalized()
 	velocity = lerp(velocity, speed * dir, delta)
 	look_at(Vector3(dir.x, 1.0, dir.z))
+	if global_position.distance_to(Vector3.ZERO) < 10:
+		queue_free()
 	move_and_slide()
 	
 func _on_timer_timeout() -> void:
