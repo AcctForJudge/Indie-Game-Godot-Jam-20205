@@ -36,13 +36,14 @@ func _physics_process(delta: float) -> void:
 		global_position = player.get_device().global_position
 		rotation = player.rotation
 	else:
-		if !is_on_floor() and npc_owner.velocity.length() < 0.1:
+		if !is_on_floor():
 			velocity += get_gravity() * delta
 		move_and_slide()
 
 func interact():
 	if !captured:
 		captured = true
+		global_position = player.get_device().global_position
 		if player.is_holding:
 			player.device.captured = false
 		player.is_holding = true

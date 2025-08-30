@@ -13,7 +13,6 @@ func _ready() -> void:
 	
 	timer.start()
 	$CollisionShape3D.disabled = false
-	print(global_position)
 
 func _process(delta: float) -> void:
 	var dir	:= Vector3.ZERO

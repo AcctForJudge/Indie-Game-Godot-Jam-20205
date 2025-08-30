@@ -49,6 +49,7 @@ func _on_play_pressed() -> void:
 	bg.hide()
 	game.playing = true
 	get_tree().paused = false
+	player.pointer.show()
 	player.cam.make_current()
 
 func _on_settings_pressed() -> void:
@@ -77,6 +78,7 @@ func _on_pause_pressed() -> void:
 	police.canvas_layer.hide()
 	game.playing = false
 	get_tree().paused = true
+	player.pointer.hide()
 	game.camera_3d.make_current()
 
 

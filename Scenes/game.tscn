@@ -1,4 +1,4 @@
-[gd_scene load_steps=107 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=108 format=4 uid="uid://5j7cp6blyyn3"]
 
 [ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_7t8sx"]
@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://bbm2qhpu3ptqa" path="res://Scripts/ui.gd" id="23_22asu"]
 [ext_resource type="PackedScene" uid="uid://cn5t478yhuv2r" path="res://Scenes/police.tscn" id="23_mg4q0"]
 [ext_resource type="Texture2D" uid="uid://o05gn3djfldh" path="res://Assets/Pictures/duckduckgo.jpg" id="23_vm72l"]
+[ext_resource type="Script" uid="uid://4m0nh3oimgfd" path="res://Scripts/camera_3d.gd" id="24_vm72l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bi5fs"]
 
@@ -1892,8 +1893,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.726072, 1, 2)
 mesh = SubResource("CapsuleMesh_vm72l")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(0.623776, 0.250374, -0.740417, 0.0245311, 0.940567, 0.338722, 0.781218, -0.229449, 0.580561, -12.7284, 4.39837, 7.70967)
+transform = Transform3D(0.642788, 0.383022, -0.663414, 0, 0.866026, 0.5, 0.766044, -0.321394, 0.556671, -12.7049, 4.614, 8.50263)
 current = true
+script = ExtResource("24_vm72l")
 
 [connection signal="count_increased" from="Police" to="UI" method="_on_police_count_increased"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

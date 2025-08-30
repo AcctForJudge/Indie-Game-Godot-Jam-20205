@@ -11,6 +11,7 @@ var speed := 10.0
 var device: Device
 var look_dir: Vector3
 var init_dest: Vector3
+var shocked := false
 # consts
 
 # onreadys
@@ -32,7 +33,7 @@ func _process(delta: float) -> void:
 	
 	if is_angry:
 		nav_agent.target_position = player.global_position
-	else:
+	elif !shocked:
 		device.global_position = marker_3d.global_position
 		device.global_rotation = global_rotation
 	dir = (nav_agent.get_next_path_position() - global_position).normalized()
@@ -55,12 +56,14 @@ func _process(delta: float) -> void:
 func _interact() -> void:
 	device.global_position = player.get_device().global_position
 	shock.start()
+	shocked = true
 	material_override.albedo_color = Color.CORAL
 	mesh.material_override = material_override
 	
 
 func _on_shock_timeout() -> void:
 	is_angry = true
+	shocked = false
 	material_override.albedo_color = Color.RED
 	mesh.material_override = material_override
 
