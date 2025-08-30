@@ -30,7 +30,8 @@ func _process(delta: float) -> void:
 	if !game.playing:
 		return
 	var dir	:= Vector3.ZERO
-	
+	if !is_on_floor():
+		velocity += get_gravity() * delta
 	if is_angry:
 		nav_agent.target_position = player.global_position
 	elif !shocked:

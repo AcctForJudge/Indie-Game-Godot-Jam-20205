@@ -1,4 +1,4 @@
-[gd_scene load_steps=108 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=107 format=4 uid="uid://5j7cp6blyyn3"]
 
 [ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_7t8sx"]
@@ -22,7 +22,6 @@
 [ext_resource type="Script" uid="uid://bayx6e846rkwx" path="res://Scripts/spawns.gd" id="20_7t8sx"]
 [ext_resource type="Script" uid="uid://bbm2qhpu3ptqa" path="res://Scripts/ui.gd" id="23_22asu"]
 [ext_resource type="PackedScene" uid="uid://cn5t478yhuv2r" path="res://Scenes/police.tscn" id="23_mg4q0"]
-[ext_resource type="Texture2D" uid="uid://o05gn3djfldh" path="res://Assets/Pictures/duckduckgo.jpg" id="23_vm72l"]
 [ext_resource type="Script" uid="uid://4m0nh3oimgfd" path="res://Scripts/camera_3d.gd" id="24_vm72l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bi5fs"]
@@ -1421,7 +1420,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0403, 0, 35.7424)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.4031, 0, 35.017)
 
 [node name="Police" parent="." node_paths=PackedStringArray("player", "locations", "game") instance=ExtResource("23_mg4q0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.891, 1, 16.313)
+transform = Transform3D(-0.405812, 0, -0.913957, 0, 1, 0, 0.913957, 0, -0.405812, 40.891, 1, 16.313)
 player = NodePath("../Player")
 locations = NodePath("../Police Locations")
 game = NodePath("..")
@@ -1646,12 +1645,6 @@ script = ExtResource("23_22asu")
 game = NodePath("..")
 player = NodePath("../Player")
 police = NodePath("../Police")
-
-[node name="Sprite2D" type="Sprite2D" parent="UI"]
-visible = false
-position = Vector2(662, 317)
-scale = Vector2(1, 1.22761)
-texture = ExtResource("23_vm72l")
 
 [node name="Main Menu" type="Panel" parent="UI"]
 layout_mode = 1

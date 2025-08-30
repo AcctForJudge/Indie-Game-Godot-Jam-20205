@@ -8,7 +8,6 @@ signal play_again
 
 
 
-@onready var bg: Sprite2D = $Sprite2D
 @onready var main_menu: Panel = $"Main Menu"
 @onready var score: Panel = $Score
 @onready var time_left: Panel = $"Time Left"
@@ -26,7 +25,6 @@ func _on_timer_timeout() -> void:
 	pause.hide()
 	settings.hide()
 	game_over.show()
-	bg.show()
 	game.camera_3d.make_current()
 
 func _process(delta: float) -> void:
@@ -46,7 +44,6 @@ func _on_play_pressed() -> void:
 	pause.show()
 	settings.hide()
 	game_over.hide()
-	bg.hide()
 	game.playing = true
 	get_tree().paused = false
 	player.pointer.show()
@@ -74,7 +71,6 @@ func _on_pause_pressed() -> void:
 	pause.hide()
 	settings.hide()
 	game_over.hide()
-	#bg.show()
 	police.canvas_layer.hide()
 	game.playing = false
 	get_tree().paused = true
@@ -89,6 +85,5 @@ func _on_replay_pressed() -> void:
 	pause.show()
 	settings.hide()
 	game_over.hide()
-	bg.hide()
 	get_tree().paused = false
 	play_again.emit()

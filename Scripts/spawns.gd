@@ -16,8 +16,9 @@ func _ready() -> void:
 	children = get_children()
 	children.pop_back()
 
-	for i in range(randi() % 6 + 3):
+	for i in range(randi() % 6 + 4):
 		spawn()
+	timer.start(randi() % 10 + 5)
 
 	
 
@@ -28,16 +29,18 @@ func spawn():
 	pair.position = children.pick_random().global_position
 	pair.get_child(0).game = get_parent()
 	npcs.add_child.call_deferred(pair)
-	timer.start(randi() % 15 + 10)
 	spawned.emit(pair)
 
 
 
 func _on_timer_timeout() -> void:
 	spawn()
+	timer.start(randi() % 10 + 5)
+	
 	
 func reset():
 	for child in npcs.get_children():
 		child.queue_free()
 	for i in range(randi() % 6 + 3):
 		spawn()
+	timer.start(randi() % 10 + 5)
