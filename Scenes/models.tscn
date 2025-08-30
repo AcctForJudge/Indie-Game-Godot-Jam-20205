@@ -1,4 +1,4 @@
-[gd_scene load_steps=159 format=4 uid="uid://d2niv8yc7y58w"]
+[gd_scene load_steps=168 format=4 uid="uid://d2niv8yc7y58w"]
 
 [ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/kenney_building-kit/Models/GLB format/Textures/colormap.png" id="1_5gxby"]
 [ext_resource type="PackedScene" uid="uid://ck1g4vfw33uc0" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenBar.glb" id="2_6acid"]
@@ -27,9 +27,18 @@
 [ext_resource type="PackedScene" uid="uid://cjy2ifpjfs4dp" path="res://Assets/kenney_furniture-kit/GLTF format/computerKeyboard.glb" id="25_6vnqo"]
 [ext_resource type="PackedScene" uid="uid://jpajwsg0f25l" path="res://Assets/kenney_furniture-kit/GLTF format/ceilingFan.glb" id="26_eb2xj"]
 [ext_resource type="PackedScene" uid="uid://ba8gs2ngq0smd" path="res://Assets/kenney_furniture-kit/GLTF format/lampSquareCeiling.glb" id="31_0lqyk"]
+[ext_resource type="PackedScene" uid="uid://dbsvlu56l2a2e" path="res://Assets/kenney_characters/GLB format/character-b.glb" id="32_gervh"]
+[ext_resource type="PackedScene" uid="uid://crjeuap3nxpfy" path="res://Assets/kenney_characters/GLB format/character-c.glb" id="33_6acid"]
 [ext_resource type="PackedScene" uid="uid://cknrncvyk6b12" path="res://Assets/kenney_furniture-kit/GLTF format/trashcan.glb" id="34_3xycm"]
+[ext_resource type="PackedScene" uid="uid://df4lty1iu0w8f" path="res://Assets/kenney_characters/GLB format/character-f.glb" id="34_sfjsi"]
+[ext_resource type="PackedScene" uid="uid://bqfixaeo0wklb" path="res://Assets/kenney_characters/GLB format/character-e.glb" id="35_l8qco"]
+[ext_resource type="PackedScene" uid="uid://c2s57stgmycc5" path="res://Assets/kenney_characters/GLB format/character-i.glb" id="36_4t57j"]
+[ext_resource type="PackedScene" uid="uid://1wd3qqf3bslb" path="res://Assets/kenney_characters/GLB format/character-k.glb" id="37_crupd"]
+[ext_resource type="PackedScene" uid="uid://n4chiwfuac2n" path="res://Assets/kenney_characters/GLB format/character-m.glb" id="38_r5lko"]
+[ext_resource type="PackedScene" uid="uid://ds0ye2k204err" path="res://Assets/kenney_characters/GLB format/character-n.glb" id="39_10dl6"]
 [ext_resource type="PackedScene" uid="uid://cev8dp1s7qk7s" path="res://Assets/kenney_furniture-kit/GLTF format/plantSmall1.glb" id="39_oqcq2"]
 [ext_resource type="PackedScene" uid="uid://07ddb2rwe7vg" path="res://Assets/kenney_furniture-kit/GLTF format/plantSmall2.glb" id="40_mh0l7"]
+[ext_resource type="PackedScene" uid="uid://ckhdc7mo26in0" path="res://Assets/kenney_characters/GLB format/character-q.glb" id="40_ydq2s"]
 [ext_resource type="PackedScene" uid="uid://dvuffsy5tyd3s" path="res://Assets/kenney_furniture-kit/GLTF format/plantSmall3.glb" id="41_fkhth"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1qiav"]
@@ -2039,3 +2048,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0575636, 0, -12.7433)
 
 [node name="lampSquareCeiling" parent="furniture" instance=ExtResource("31_0lqyk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.179887, 0, -12.7356)
+
+[node name="characters" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.6186)
+
+[node name="character-b2" parent="characters" instance=ExtResource("32_gervh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.91264, 0, 7.88026)
+
+[node name="character-c2" parent="characters" instance=ExtResource("33_6acid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.02665, 0, 8.17956)
+
+[node name="character-e2" parent="characters" instance=ExtResource("35_l8qco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.0188, 0, 4.22473)
+
+[node name="character-f2" parent="characters" instance=ExtResource("34_sfjsi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.07341)
+
+[node name="character-i2" parent="characters" instance=ExtResource("36_4t57j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2922, 0, 4.79844)
+
+[node name="character-k2" parent="characters" instance=ExtResource("37_crupd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.87913, 0, 4.21693)
+
+[node name="character-m2" parent="characters" instance=ExtResource("38_r5lko")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0403, 0, 0)
+
+[node name="character-n2" parent="characters" instance=ExtResource("39_10dl6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1789, 0, 0)
+
+[node name="character-q2" parent="characters" instance=ExtResource("40_ydq2s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.78116, 0, 0)

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3vco2x8d11bt"]
+
+[ext_resource type="PackedScene" uid="uid://ckhdc7mo26in0" path="res://Assets/kenney_characters/GLB format/character-q.glb" id="1_ekstx"]
+
+[node name="character-q2" instance=ExtResource("1_ekstx")]
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = "walk"

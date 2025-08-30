@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://cit87on75cqsh"]
+
+[ext_resource type="PackedScene" uid="uid://bqfixaeo0wklb" path="res://Assets/kenney_characters/GLB format/character-e.glb" id="1_gyd4a"]
+
+[node name="character-e2" instance=ExtResource("1_gyd4a")]

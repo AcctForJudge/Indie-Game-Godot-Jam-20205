@@ -148,10 +148,5 @@ func handle_anim():
 			animation_player.play("emote-yes")
 		NO:
 			animation_player.play(anim)
-			#animation_player.play("emote-no")
-			#await get_tree().create_timer(2).timeout
-			#game.game_over()
-			#$"../Timer".stop()
-			#$"../Timer".timeout.emit()
 		_:
 			print("forgot to add")

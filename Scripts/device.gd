@@ -1,6 +1,6 @@
 #@tool
 class_name Device
-extends StaticBody3D
+extends CharacterBody3D
 
 @export var npc_owner: NPC
 
@@ -35,6 +35,10 @@ func _physics_process(delta: float) -> void:
 	if captured:
 		global_position = player.get_device().global_position
 		rotation = player.rotation
+	else:
+		if !is_on_floor():
+			velocity += get_gravity() * delta
+		move_and_slide()
 
 func interact():
 	if !captured:

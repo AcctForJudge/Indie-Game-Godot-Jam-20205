@@ -1,10 +1,8 @@
 [gd_scene load_steps=45 format=4 uid="uid://cn5t478yhuv2r"]
 
 [ext_resource type="Script" uid="uid://dcv8cqnwg6re1" path="res://Scripts/police.gd" id="1_kjctq"]
+[ext_resource type="Shape3D" uid="uid://c2dt6fi8kj1jk" path="res://Resources/police.tres" id="2_8r43d"]
 [ext_resource type="Texture2D" uid="uid://bgc41gfkb256x" path="res://Assets/kenney_characters/GLB format/Textures/texture-j.png" id="2_b50pw"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_b50pw"]
-size = Vector3(1.36536, 2.70396, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfa3c"]
 resource_name = "texture-j"
@@ -1860,8 +1858,8 @@ script = ExtResource("1_kjctq")
 nav_agent = NodePath("NavigationAgent3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00445557, 0.425621, 0)
-shape = SubResource("BoxShape3D_b50pw")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0156667, 0.337484, 0)
+shape = ExtResource("2_8r43d")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 visible = false
@@ -1893,7 +1891,7 @@ one_shot = true
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 
 [node name="character-j2" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.931993, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
 [node name="character-j" type="Node3D" parent="character-j2"]
 

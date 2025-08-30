@@ -1,22 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://mxlvk4wgug0s"]
+[gd_scene load_steps=4 format=3 uid="uid://mxlvk4wgug0s"]
 
 [ext_resource type="Script" uid="uid://xob4cyhphln4" path="res://Scripts/wanderer.gd" id="1_vf36e"]
 [ext_resource type="Shape3D" uid="uid://cmc23m0dhshpr" path="res://Resources/npc_col.tres" id="2_4rlcq"]
 [ext_resource type="ArrayOccluder3D" uid="uid://dpnm2qv87f6ww" path="res://Resources/wanderer.occ" id="3_4rlcq"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t8sx"]
-albedo_color = Color(0, 1, 0, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_4rlcq"]
-resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_7t8sx")
-radius = 0.4
-
 [node name="Wanderer" type="CharacterBody3D"]
 script = ExtResource("1_vf36e")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_4rlcq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = ExtResource("2_4rlcq")
@@ -29,6 +18,7 @@ wait_time = 10.0
 one_shot = true
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+navigation_layers = 2
 avoidance_layers = 15
 avoidance_mask = 15
 
