@@ -325,6 +325,7 @@ tracks/7/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
 [sub_resource type="Animation" id="Animation_tinlu"]
 resource_name = "walk"
 length = 0.666667
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -385,6 +386,7 @@ tracks/7/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
 [sub_resource type="Animation" id="Animation_3yrr2"]
 resource_name = "sprint"
 length = 0.5
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -1896,34 +1898,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 [node name="character-j" type="Node3D" parent="character-j2"]
 
 [node name="root" type="Node3D" parent="character-j2/character-j"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0354169, 0)
 
 [node name="leg-left" type="MeshInstance3D" parent="character-j2/character-j/root"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1, 2.03489e-14)
+transform = Transform3D(1, 0, 0, 0, 0.961561, 0.274591, 0, -0.274591, 0.961561, 0.2, 1, 2.03489e-14)
 mesh = SubResource("ArrayMesh_qlwxp")
 skeleton = NodePath("")
 
 [node name="leg-right" type="MeshInstance3D" parent="character-j2/character-j/root"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1, 2.18378e-14)
+transform = Transform3D(1, 0, 0, 0, 0.961561, -0.274591, 0, 0.274591, 0.961561, -0.2, 1, 2.18378e-14)
 mesh = SubResource("ArrayMesh_y5ggd")
 skeleton = NodePath("")
 
 [node name="torso" type="MeshInstance3D" parent="character-j2/character-j/root"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 0.995704, -0.0925885, 0, 0.0925885, 0.995704, 0, 0.7, 0)
 mesh = SubResource("ArrayMesh_jkhs7")
 skeleton = NodePath("")
 
 [node name="arm-left" type="MeshInstance3D" parent="character-j2/character-j/root/torso"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.1, -0.0999999)
+transform = Transform3D(1, 0, 0, 0, 0.974588, -0.224005, 0, 0.224005, 0.974588, 0.4, 1.1, -0.0999999)
 mesh = SubResource("ArrayMesh_ynfae")
 skeleton = NodePath("")
 
 [node name="arm-right" type="MeshInstance3D" parent="character-j2/character-j/root/torso"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.1, -0.0999999)
+transform = Transform3D(1, 0, 0, 0, 0.974588, 0.224005, 0, -0.224005, 0.974588, -0.4, 1.1, -0.0999999)
 mesh = SubResource("ArrayMesh_yl4ya")
 skeleton = NodePath("")
 
 [node name="head" type="MeshInstance3D" parent="character-j2/character-j/root/torso"]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 1.2, 0)
+transform = Transform3D(0.1, 0, 0, 0, 0.0995704, 0.00925885, 0, -0.00925885, 0.0995704, 0, 1.2, 0)
 mesh = SubResource("ArrayMesh_ornen")
 skeleton = NodePath("")
 

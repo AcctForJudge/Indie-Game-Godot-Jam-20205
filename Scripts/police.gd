@@ -72,7 +72,6 @@ func _physics_process(delta: float) -> void:
 			state = WALK
 		else:
 			state = IDLE
-	print(state)
 	#print(interacting)
 	handle_anim()
 	if state != WALK:

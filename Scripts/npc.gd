@@ -35,8 +35,12 @@ func _ready() -> void:
 	character_c_2 = load("res://Scenes/characters/{0}.tscn".format([character])).instantiate()
 	character_c_2.position.y = -1
 	character_c_2.rotation.y = PI
+	character_c_2.scale.x *= 0.8
+	character_c_2.scale.z *= 0.8
+
 	add_child(character_c_2)
 	anim_player = character_c_2.get_child(-1)
+	anim_player.speed_scale = randf_range(0.5, 0.9)
 
 func _process(delta: float) -> void:
 	if !game.playing:
@@ -45,35 +49,50 @@ func _process(delta: float) -> void:
 	if !is_on_floor():
 		velocity += get_gravity() * delta
 	if is_angry:
-		nav_agent.target_position = player.global_position
+		nav_agent.target_position = player.get_device().global_position
 		
 	elif !shocked:
 		device.global_position = marker_3d.global_position
 		device.global_rotation = global_rotation
 	dir = (nav_agent.get_next_path_position() - global_position).normalized()
-	velocity = lerp(velocity, speed * dir, delta)
-	
+	if is_angry and global_position.distance_to(player.global_position):
+		velocity = lerp(velocity, (speed * 1.25) * dir, delta)
+	else:
+		velocity = lerp(velocity, speed * dir, delta)
+		
 	look_at(Vector3(dir.x, 1.0, dir.z))
 	if init_dest.distance_to(global_position) < 1:
 		look_at(look_dir)
-	if is_angry:
-		#look_at(player.global_position)
-		character_c_2.look_at(player.global_position, Vector3.UP, true)
-	#if global_position.distance_to(look_dir) and !is_angry:
-		#global_position = lerp(global_position, look_dir, delta)
+	if is_angry and global_position.distance_to(player.global_position) > 0.5:
+		character_c_2.look_at(Vector3(player.global_position.x, 0.0,player.global_position.z), Vector3.UP, true)
+
 	if ray_cast_3d.is_colliding():
 		var body = ray_cast_3d.get_collider()
 		if body is Door:
 			body.open_n_close()
 	
-	
+	if !interacting:
+		if abs(velocity.x) > 0.1 or abs(velocity.z) > 0.1:
+			if is_angry:
+				state = SPRINT
+			else:
+				state = WALK
+		else:
+			state = IDLE
+	handle_anim()
 	move_and_slide()
 	
 func _interact() -> void:
+	interacting = true
 	device.global_position = player.get_device().global_position
 	shock.start()
 	shocked = true
-	
+	var tween := get_tree().create_tween()
+	tween.tween_property(self, "velocity:y", 5, 0.25)
+	tween.tween_property(self, "velocity:y", 0, 0.25)
+	if anim_player.animation_finished.is_connected(reset_interacting):
+		anim_player.animation_finished.disconnect(reset_interacting)
+	anim_player.animation_finished.connect(reset_interacting)
 
 func _on_shock_timeout() -> void:
 	is_angry = true
@@ -83,8 +102,8 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if is_angry:
 		if (body is Player):
 			on_capturing_player()
-		#if (body is Device):
-			#if body.captured:
+		#elif body is Device:
+			#if body.player.is_holding:
 				#on_capturing_player()
 	else:
 		if (body is Player):
@@ -92,12 +111,34 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 			velocity += -dir * speed
 
 func on_capturing_player():
+	global_position = player.get_device().global_position
 	player.is_holding = false
 	player.been_punched += 1
 	print("Captured")
+	interacting = true
+	state = PUNCH
+	if anim_player.animation_finished.is_connected(reset_interacting):
+		anim_player.animation_finished.disconnect(reset_interacting)
+	anim_player.animation_finished.connect(reset_interacting)
+	is_angry = false
+	player.can_move = false
+	character_c_2.rotation.y = player.rotation.y + PI
+	character_c_2.rotaion.x = 0
+	character_c_2.rotation.z = 0
+	await get_tree().create_timer(1.5).timeout
+	player.can_move = true
 	queue_freed.emit(look_dir)
-	get_parent().queue_free()
+	player.device.queue_free()
+	queue_free()
 	
+
+func reset_interacting(_name: String):
+	interacting = false
+	if abs(velocity.x) > 0.1 or abs(velocity.z) > 0.1:
+		state = WALK
+	else:
+		state = IDLE
+
 func handle_anim():
 	match state:
 		IDLE:
@@ -105,13 +146,8 @@ func handle_anim():
 		WALK:
 			anim_player.play("walk")
 		PUNCH:
-			anim_player.play("anim")
+			anim_player.play(anim)
 		SPRINT:
 			anim_player.play("sprint")
-			#animation_player.play("emote-no")
-			#await get_tree().create_timer(2).timeout
-			#game.game_over()
-			#$"../Timer".stop()
-			#$"../Timer".timeout.emit()
 		_:
 			print("forgot to add")

@@ -14,7 +14,10 @@ func _ready() -> void:
 	character_c_2 = load("res://Scenes/characters/{0}.tscn".format([character])).instantiate()
 	character_c_2.position.y = -1
 	character_c_2.rotation.y = PI
+	character_c_2.scale.x *= 0.8
+	character_c_2.scale.z *= 0.8
 	add_child(character_c_2)
+	
 	anim_player = character_c_2.get_child(-1)
 	timer.start()
 	$CollisionShape3D.disabled = false
