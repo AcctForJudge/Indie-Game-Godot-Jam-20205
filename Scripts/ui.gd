@@ -88,4 +88,12 @@ func _on_replay_pressed() -> void:
 	#get_tree().paused = false
 	#play_again.emit()
 	get_tree().reload_current_scene()
-	$"Main Menu/MarginContainer/VBoxContainer/Play".pressed.emit()
+	main_menu.hide()
+	score.show()
+	time_left.show()
+	pause.show()
+	settings.hide()
+	game_over.hide()
+	game.playing = true
+	player.pointer.show()
+	player.cam.make_current()

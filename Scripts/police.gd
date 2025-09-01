@@ -24,7 +24,8 @@ var interacting := false
 var anim: String
 
 const init_text := """I hate people who use DuckDuckGo as their search engine.
-I need you to find as many of them as possible at the Cafe and bring their devices to me."""
+I need you to find as many of them as possible at the Cafe and bring their devices to me.
+And DON'T bring any other device, or else I'll arrest you!"""
 
 const good_text := "Nice"
 
@@ -119,6 +120,7 @@ func _on_text_timer_timeout() -> void:
 	canvas_layer.hide()
 	if count != 0:
 		target_pos = locations.get_children().pick_random().global_position
+	text_timer.wait_time = 3
 	
 	
 func reset():

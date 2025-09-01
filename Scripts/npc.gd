@@ -73,7 +73,6 @@ func _process(delta: float) -> void:
 		var body = ray_cast_3d.get_collider()
 		if body is Door:
 			body.open_n_close()
-			print(body)
 	if !interacting:
 		if abs(velocity.x) > 0.1 or abs(velocity.z) > 0.1:
 			if is_angry:

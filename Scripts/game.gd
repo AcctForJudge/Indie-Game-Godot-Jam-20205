@@ -75,7 +75,7 @@ func rate_score(s: int, t: float) -> String:
 		return "D+"
 	elif s >= 0.2 * ideal:
 		return "D"
-	return "Did you do this purposefully?"
+	return "F"
 
 
 func _on_ui_play_again() -> void:

@@ -1889,7 +1889,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="text timer" type="Timer" parent="."]
-wait_time = 3.0
+wait_time = 7.0
 one_shot = true
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
