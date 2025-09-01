@@ -4,10 +4,10 @@
 [ext_resource type="ArrayOccluder3D" uid="uid://c0sl0g2a2aij7" path="res://Resources/npc.occ" id="2_xxsvc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h1ryf"]
-size = Vector3(0.843262, 2.71063, 0.730865)
+size = Vector3(0.843262, 2.71063, 3.74533)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g6unj"]
-radius = 0.314753
+radius = 0.315237
 height = 2.7276
 
 [node name="NPC" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent")]
@@ -25,7 +25,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0231934, 0.340021, -0.0442047)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0231934, 0.340021, -1.55143)
 shape = SubResource("BoxShape3D_h1ryf")
 debug_color = Color(0.650557, 0.328329, 1, 0.42)
 
@@ -35,7 +35,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -1.5)
 [node name="RayCast3D" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.689242, 0)
 target_position = Vector3(0, 0, -3)
-collision_mask = 8
+collision_mask = 9
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="."]
 occluder = ExtResource("2_xxsvc")

@@ -79,11 +79,13 @@ func _on_pause_pressed() -> void:
 
 
 func _on_replay_pressed() -> void:
-	main_menu.hide()
-	score.show()
-	time_left.show()
-	pause.show()
-	settings.hide()
-	game_over.hide()
-	get_tree().paused = false
-	play_again.emit()
+	#main_menu.hide()
+	#score.show()
+	#time_left.show()
+	#pause.show()
+	#settings.hide()
+	#game_over.hide()
+	#get_tree().paused = false
+	#play_again.emit()
+	get_tree().reload_current_scene()
+	$"Main Menu/MarginContainer/VBoxContainer/Play".pressed.emit()

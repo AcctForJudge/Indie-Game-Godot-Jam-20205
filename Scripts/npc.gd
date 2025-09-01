@@ -10,7 +10,7 @@ signal queue_freed(look_pos: Vector3)
 @export var nav_agent: NavigationAgent3D
 # vars
 var is_angry := false
-var speed := 10.0
+var speed := 9.0
 var device: Device
 var look_dir: Vector3
 var init_dest: Vector3
@@ -28,8 +28,12 @@ var anim = ["attack-kick-right", "attack-kick-left", "interact-left", "interact-
 @onready var player: Player = $"../../../Player"
 @onready var ray_cast_3d: RayCast3D = $RayCast3D
 @onready var anim_player: AnimationPlayer
- 
+@onready var spawns: Node3D = $"../../../Spawns"
+
 func _ready() -> void:
+	var spawn_destination = spawns.get_children()
+	spawn_destination.pop_back()
+	global_position = spawn_destination.pick_random().global_position
 	device = get_parent().get_child(1)
 	init_dest = nav_agent.target_position
 	character_c_2 = load("res://Scenes/characters/{0}.tscn".format([character])).instantiate()
@@ -37,10 +41,9 @@ func _ready() -> void:
 	character_c_2.rotation.y = PI
 	character_c_2.scale.x *= 0.8
 	character_c_2.scale.z *= 0.8
-
 	add_child(character_c_2)
 	anim_player = character_c_2.get_child(-1)
-	anim_player.speed_scale = randf_range(0.5, 0.9)
+	anim_player.speed_scale = 0.5
 
 func _process(delta: float) -> void:
 	if !game.playing:
@@ -56,7 +59,7 @@ func _process(delta: float) -> void:
 		device.global_rotation = global_rotation
 	dir = (nav_agent.get_next_path_position() - global_position).normalized()
 	if is_angry and global_position.distance_to(player.global_position):
-		velocity = lerp(velocity, (speed * 1.25) * dir, delta)
+		velocity = lerp(velocity, (speed * 1.02) * dir, delta)
 	else:
 		velocity = lerp(velocity, speed * dir, delta)
 		
@@ -70,7 +73,7 @@ func _process(delta: float) -> void:
 		var body = ray_cast_3d.get_collider()
 		if body is Door:
 			body.open_n_close()
-	
+			print(body)
 	if !interacting:
 		if abs(velocity.x) > 0.1 or abs(velocity.z) > 0.1:
 			if is_angry:
@@ -102,9 +105,11 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if is_angry:
 		if (body is Player):
 			on_capturing_player()
-		#elif body is Device:
-			#if body.player.is_holding:
-				#on_capturing_player()
+		#if body is Door:
+			#if !body.opened:
+				#var dir = character_c_2.global_position.direction_to(body.global_position)
+				#velocity -= dir * speed
+				#body.interact()
 	else:
 		if (body is Player):
 			var dir = (global_position - body.global_position).normalized()
@@ -122,9 +127,10 @@ func on_capturing_player():
 	anim_player.animation_finished.connect(reset_interacting)
 	is_angry = false
 	player.can_move = false
-	character_c_2.rotation.y = player.rotation.y + PI
-	character_c_2.rotaion.x = 0
-	character_c_2.rotation.z = 0
+	var player_to_self = player.global_position.direction_to(character_c_2.global_position)
+	var self_to_player = character_c_2.global_position.direction_to(player.global_position)
+	player.look_at(Vector3(player_to_self.x * 100, 1.5, player_to_self.z * 100))
+	character_c_2.look_at(Vector3(self_to_player.x * 100, 1.0, self_to_player.z * 100), Vector3.UP, true)
 	await get_tree().create_timer(1.5).timeout
 	player.can_move = true
 	queue_freed.emit(look_dir)

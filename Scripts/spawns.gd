@@ -13,11 +13,9 @@ const max_pairs = 15
 
 
 func _ready() -> void:
-	children = get_children()
-	children.pop_back()
-
 	for i in range(5):
 		spawn()
+		
 	timer.start(randi() % 10 + 5)
 
 	
@@ -25,12 +23,11 @@ func _ready() -> void:
 func spawn():
 	if len(npcs.get_children()) > max_pairs:
 		return
-	var pair = pair_scene.instantiate()
-	pair.global_position = children.pick_random().global_position
+	var pair := pair_scene.instantiate()
 	pair.get_child(0).game = get_parent()
 	npcs.add_child.call_deferred(pair)
 	spawned.emit(pair)
-
+	return pair
 
 
 func _on_timer_timeout() -> void:

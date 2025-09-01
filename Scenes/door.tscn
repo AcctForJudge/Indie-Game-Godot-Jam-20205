@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=4 uid="uid://dlbe7ssnmpytp"]
 
 [ext_resource type="Script" uid="uid://tf6aihgu5ayv" path="res://Scripts/door.gd" id="1_p0e35"]
-[ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/kenney_building-kit/Models/GLB format/Textures/colormap.png" id="1_w6aom"]
+[ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/colormap.png" id="1_w6aom"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2moi"]
 resource_name = "colormap"

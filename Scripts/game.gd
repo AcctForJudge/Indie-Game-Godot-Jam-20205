@@ -14,6 +14,8 @@ var init:= true
 @onready var score_label: Label = $UI/Score/Label
 @onready var police: Police = $Police
 @onready var camera_3d: Camera3D = $Camera3D
+@onready var animation_playerh: AnimationPlayer = $"BarStaff/character-h2/AnimationPlayer"
+@onready var animation_playerg: AnimationPlayer = $"BarStaff/character-g3/AnimationPlayer"
 
 
 func _ready():
@@ -24,7 +26,13 @@ func _ready():
 		device.player = $Player
 		device.npc_owner = npc
 		npc.game = self
+	animation_playerg.animation_finished.connect(reset_anim.bind(animation_playerg))
+	animation_playerh.animation_finished.connect(reset_anim.bind(animation_playerh))
+	animation_playerg.play("interact-right")
+	animation_playerh.play("idle")
 		
+func reset_anim(anim, anim_player):
+	anim_player.play(anim)
 	
 func _on_timer_timeout() -> void:
 	game_over()

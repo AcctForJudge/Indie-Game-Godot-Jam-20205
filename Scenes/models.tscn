@@ -1,6 +1,6 @@
-[gd_scene load_steps=168 format=4 uid="uid://d2niv8yc7y58w"]
+[gd_scene load_steps=168 format=4 uid="uid://xsdqru57s781"]
 
-[ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/kenney_building-kit/Models/GLB format/Textures/colormap.png" id="1_5gxby"]
+[ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/colormap.png" id="1_gervh"]
 [ext_resource type="PackedScene" uid="uid://ck1g4vfw33uc0" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenBar.glb" id="2_6acid"]
 [ext_resource type="PackedScene" uid="uid://gbwn6b2sigu4" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenBarEnd.glb" id="3_sfjsi"]
 [ext_resource type="PackedScene" uid="uid://mjma2gyamgqw" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenBlender.glb" id="4_l8qco"]
@@ -44,7 +44,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1qiav"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_c3qgp"]
@@ -114,7 +114,7 @@ points = PackedVector3Array(0.109505, 1.73342, 0.39048, 0.0714025, 2.41891, 0.58
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hjm1l"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_o810a"]
@@ -200,7 +200,7 @@ points = PackedVector3Array(0.05, 2.4, 1, -0.05, 2.4, 1, 0.05, 0, 1, 0.1, 1.4499
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brvwp"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6u8ph"]
@@ -286,7 +286,7 @@ points = PackedVector3Array(-0.0500196, 0, -2, -0.1, 0.6, -1.5, -0.1, 0.649804, 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_455jd"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6onpt"]
@@ -338,7 +338,7 @@ points = PackedVector3Array(1.07619, 2.41886, 0.809524, 0.771428, 0.476191, 0.88
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7eqj"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_887cn"]
@@ -379,7 +379,7 @@ points = PackedVector3Array(0.05, 2.4, 1, -0.05, 2.4, 1, 0.0499902, 0, 1, 0.05, 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uq4pb"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_2012f"]
@@ -431,7 +431,7 @@ points = PackedVector3Array(1.08571, -0.0190477, 0.742857, 1.08571, 0.438214, 1.
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lncsx"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_scjas"]
@@ -475,7 +475,7 @@ points = PackedVector3Array(-1, 0, -1, -1, 0.1, -1, 1, 0, -1, -1, 0, 1, -1, 0.1,
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xmqvq"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_5gxby"]
@@ -513,7 +513,7 @@ shadow_mesh = SubResource("ArrayMesh_5gxby")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlshc"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_aj4b0"]
@@ -551,7 +551,7 @@ shadow_mesh = SubResource("ArrayMesh_aj4b0")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cif1s"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_qfqqp"]
@@ -594,7 +594,7 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfqqp"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_p22bb"]
@@ -635,7 +635,7 @@ size = Vector3(0.05, 2, 0.05)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ythv"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_dum25"]
@@ -673,7 +673,7 @@ shadow_mesh = SubResource("ArrayMesh_dum25")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4ifd"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_wclc6"]
@@ -713,7 +713,7 @@ shadow_mesh = SubResource("ArrayMesh_wclc6")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5o7os"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_w6l3l"]
@@ -751,7 +751,7 @@ shadow_mesh = SubResource("ArrayMesh_w6l3l")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u6wjh"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_nsm4t"]
@@ -789,12 +789,12 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_nsm4t")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aj4b0"]
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlb6u"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_2fgpq"]
@@ -832,7 +832,7 @@ shadow_mesh = SubResource("ArrayMesh_2fgpq")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iavbm"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ua405"]
@@ -870,7 +870,7 @@ shadow_mesh = SubResource("ArrayMesh_ua405")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0yj57"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_tv4mu"]
@@ -910,7 +910,7 @@ shadow_mesh = SubResource("ArrayMesh_tv4mu")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0vde"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_57vxd"]
@@ -948,7 +948,7 @@ shadow_mesh = SubResource("ArrayMesh_57vxd")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fsvu3"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_reuyg"]
@@ -1054,7 +1054,7 @@ shadow_mesh = SubResource("ArrayMesh_08aro")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rvsmu"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_lvpd2"]
@@ -1160,7 +1160,7 @@ shadow_mesh = SubResource("ArrayMesh_tb6lc")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2moi"]
 resource_name = "colormap"
 cull_mode = 2
-albedo_texture = ExtResource("1_5gxby")
+albedo_texture = ExtResource("1_gervh")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_y1ixe"]
@@ -1925,7 +1925,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.985294, 1.66702, 5.40537)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.705305, 1.22691, 5.40537)
 
 [node name="kitchenCabinetCornerInner" parent="furniture/kitchen" instance=ExtResource("6_crupd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.404462, 1.22691, 5.40537)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.404462, 1.22691, 6.08999)
 
 [node name="kitchenCabinetCornerRound" parent="furniture/kitchen" instance=ExtResource("7_r5lko")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0980772, 1.22691, 5.40537)
