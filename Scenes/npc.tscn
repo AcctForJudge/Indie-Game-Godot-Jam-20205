@@ -89,7 +89,7 @@ shape = SubResource("CapsuleShape3D_g6unj")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("3_g6unj")
-volume_db = -10.0
+volume_db = -20.0
 parameters/looping = true
 
 [connection signal="timeout" from="shock" to="." method="_on_shock_timeout"]

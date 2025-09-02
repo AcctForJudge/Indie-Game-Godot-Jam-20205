@@ -7125,7 +7125,7 @@ size_flags_vertical = 1
 size_flags_stretch_ratio = 3.0
 theme = ExtResource("21_ese38")
 theme_override_font_sizes/font_size = 40
-text = "Times Punched:"
+text = "Times Captured:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -7683,10 +7683,11 @@ process_mode = 3
 stream = ExtResource("35_d3cha")
 
 [node name="Point and Death" type="AudioStreamPlayer" parent="Audios"]
+volume_db = -20.0
 
 [node name="Music" type="AudioStreamPlayer" parent="Audios"]
 stream = ExtResource("37_lmoi6")
-volume_db = -10.0
+volume_db = -20.0
 autoplay = true
 parameters/looping = true
 
