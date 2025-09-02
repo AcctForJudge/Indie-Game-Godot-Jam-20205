@@ -1,7 +1,10 @@
-[gd_scene load_steps=45 format=4 uid="uid://cn5t478yhuv2r"]
+[gd_scene load_steps=46 format=4 uid="uid://cn5t478yhuv2r"]
 
 [ext_resource type="Script" uid="uid://dcv8cqnwg6re1" path="res://Scripts/police.gd" id="1_kjctq"]
 [ext_resource type="Shape3D" uid="uid://c2dt6fi8kj1jk" path="res://Resources/police.tres" id="2_8r43d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b50pw"]
+bg_color = Color(0, 1, 1, 0.435294)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b50pw"]
 load_path = "res://.godot/imported/texture-j.png-9bbdd4185a30accf6ef431f66674979f.s3tc.ctex"
@@ -1873,7 +1876,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -81.0
+offset_top = -126.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -1885,6 +1888,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_b50pw")
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -16,6 +16,7 @@ var init:= true
 @onready var camera_3d: Camera3D = $Camera3D
 @onready var animation_playerh: AnimationPlayer = $"BarStaff/character-h2/AnimationPlayer"
 @onready var animation_playerg: AnimationPlayer = $"BarStaff/character-g3/AnimationPlayer"
+@onready var music: AudioStreamPlayer = $Audios/Music
 
 
 func _ready():

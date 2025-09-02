@@ -30,7 +30,8 @@ var anim = ["attack-kick-right", "attack-kick-left", "interact-left", "interact-
 @onready var ray_cast_3d: RayCast3D = $RayCast3D
 @onready var anim_player: AnimationPlayer
 @onready var spawns: Node3D = $"../../../Spawns"
-
+@onready var point_and_death: AudioStreamPlayer = $"../../../Audios/Point and Death"
+@onready var music: AudioStreamPlayer = $"../../../Audios/Music"
 func _ready() -> void:
 	var spawn_destination = spawns.get_children()
 	spawn_destination.pop_back()
@@ -100,7 +101,9 @@ func _interact() -> void:
 func _on_shock_timeout() -> void:
 	is_angry = true
 	shocked = false
-
+	$AudioStreamPlayer3D.play()
+	music.volume_db -= 15
+	
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if is_angry:
 		if (body is Player):
@@ -116,6 +119,10 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 			velocity += -dir * speed
 
 func on_capturing_player():
+	music.volume_db += 15
+	$AudioStreamPlayer3D.playing = false
+	point_and_death.stream = load("res://Assets/Sounds/cartoon-trombone-sound-effect-241387.mp3")
+	point_and_death.play()
 	global_position = player.get_device().global_position
 	player.is_holding = false
 	player.been_punched += 1

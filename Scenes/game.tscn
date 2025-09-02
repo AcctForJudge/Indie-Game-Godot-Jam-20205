@@ -1,4 +1,4 @@
-[gd_scene load_steps=257 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=258 format=4 uid="uid://5j7cp6blyyn3"]
 
 [ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_7t8sx"]
@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://cxxyo5w4llnxb" path="res://Assets/kenney_nature-kit/GLTF format/crops_wheatStageA.glb" id="29_i26dy"]
 [ext_resource type="PackedScene" uid="uid://s52jnor5gyl7" path="res://Assets/kenney_nature-kit/GLTF format/grass_leafsLarge.glb" id="30_lmoi6"]
 [ext_resource type="AudioStream" uid="uid://nl066lo385oh" path="res://Assets/kenney_ui-pack/Sounds/click-b.ogg" id="35_d3cha"]
+[ext_resource type="AudioStream" uid="uid://cooty0wojd3wl" path="res://Assets/Sounds/game-music-loop-7-145285.mp3" id="37_lmoi6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ese38"]
 sky_curve = 0.0430763
@@ -7678,9 +7679,16 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 37.5116, 0.301698, 12.3865)
 [node name="Audios" type="Node3D" parent="."]
 
 [node name="UI" type="AudioStreamPlayer" parent="Audios"]
+process_mode = 3
 stream = ExtResource("35_d3cha")
 
 [node name="Point and Death" type="AudioStreamPlayer" parent="Audios"]
+
+[node name="Music" type="AudioStreamPlayer" parent="Audios"]
+stream = ExtResource("37_lmoi6")
+volume_db = -10.0
+autoplay = true
+parameters/looping = true
 
 [connection signal="count_increased" from="Police" to="UI" method="_on_police_count_increased"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

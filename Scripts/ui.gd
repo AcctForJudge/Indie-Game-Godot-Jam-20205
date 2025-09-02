@@ -18,6 +18,7 @@ var on_credits := false
 @onready var time_left_label: Label = $"Time Left/Label"
 @onready var score_label: Label = $Score/Label
 @onready var ui: AudioStreamPlayer = $"../Audios/UI"
+@onready var point_and_death: AudioStreamPlayer = $"../Audios/Point and Death"
 
 func _on_timer_timeout() -> void:
 	main_menu.hide()
@@ -68,8 +69,8 @@ func _on_settings_pressed() -> void:
 
 func _on_police_count_increased() -> void:
 	score_label.text = "Devices Captured: %d" % player.ddgs_captured
-
-
+	point_and_death.stream = load("res://Assets/Sounds/notification-sound-effect-372475.mp3")
+	point_and_death.play()
 func _on_pause_pressed() -> void:
 	play_sound()
 	main_menu.show()
