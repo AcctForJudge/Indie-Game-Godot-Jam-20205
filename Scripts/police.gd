@@ -103,6 +103,8 @@ func interact():
 			player.ddgs_captured += 1
 			count_increased.emit()
 			state = YES
+			$"../Audios/Music".play()
+			$"../Audios/Music".volume_db = -20
 			npc.queue_freed.emit(npc.look_dir)
 			npc.get_parent().queue_free()
 		else:

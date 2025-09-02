@@ -102,7 +102,7 @@ func _on_shock_timeout() -> void:
 	is_angry = true
 	shocked = false
 	$AudioStreamPlayer3D.play()
-	music.volume_db -= 15
+	music.volume_db = -30
 	
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if is_angry:
@@ -119,7 +119,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 			velocity += -dir * speed
 
 func on_capturing_player():
-	music.volume_db += 15
+	
 	$AudioStreamPlayer3D.playing = false
 	point_and_death.stream = load("res://Assets/Sounds/cartoon-trombone-sound-effect-241387.mp3")
 	point_and_death.play()
