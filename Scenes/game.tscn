@@ -1,10 +1,10 @@
-[gd_scene load_steps=250 format=4 uid="uid://5j7cp6blyyn3"]
+[gd_scene load_steps=257 format=4 uid="uid://5j7cp6blyyn3"]
 
 [ext_resource type="Script" uid="uid://cugt2bxyyp28d" path="res://Scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dlbe7ssnmpytp" path="res://Scenes/door.tscn" id="2_7t8sx"]
 [ext_resource type="Texture2D" uid="uid://o05gn3djfldh" path="res://Assets/Pictures/duckduckgo.jpg" id="3_8m3t6"]
 [ext_resource type="PackedScene" uid="uid://bwterxum3gdx" path="res://Scenes/player.tscn" id="3_wowpa"]
-[ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/kenney_building-kit/Models/GLB format/Textures/colormap.png" id="5_mg4q0"]
+[ext_resource type="Texture2D" uid="uid://datt2gmp60t46" path="res://Assets/colormap.png" id="5_mg4q0"]
 [ext_resource type="PackedScene" uid="uid://b4x7h32are8n5" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenFridge.glb" id="6_vm72l"]
 [ext_resource type="PackedScene" uid="uid://s3qb4mvhkso7" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenSink.glb" id="8_fkdbe"]
 [ext_resource type="PackedScene" uid="uid://dd6yy8rgo5w72" path="res://Assets/kenney_furniture-kit/GLTF format/kitchenStove.glb" id="9_81klo"]
@@ -18,10 +18,13 @@
 [ext_resource type="Script" uid="uid://bhgabwatqhulk" path="res://Scripts/npcs.gd" id="18_7t8sx"]
 [ext_resource type="PackedScene" uid="uid://mxlvk4wgug0s" path="res://Scenes/wanderer.tscn" id="19_mg4q0"]
 [ext_resource type="Script" uid="uid://bayx6e846rkwx" path="res://Scripts/spawns.gd" id="20_7t8sx"]
+[ext_resource type="Theme" uid="uid://w8r6gbijj113" path="res://Resources/theme.tres" id="21_ese38"]
+[ext_resource type="StyleBox" uid="uid://ci4yyhfs08iwc" path="res://Resources/container.tres" id="21_oeip8"]
 [ext_resource type="Script" uid="uid://bbm2qhpu3ptqa" path="res://Scripts/ui.gd" id="23_22asu"]
 [ext_resource type="Texture2D" uid="uid://61tyhvtgmdhi" path="res://Assets/kenney_characters/GLB format/Textures/texture-h.png" id="23_fkdbe"]
 [ext_resource type="PackedScene" uid="uid://cn5t478yhuv2r" path="res://Scenes/police.tscn" id="23_mg4q0"]
 [ext_resource type="PackedScene" uid="uid://c6r8qy4mndj0h" path="res://Assets/kenney_nature-kit/GLTF format/grass_leafs.glb" id="23_mucmn"]
+[ext_resource type="Theme" uid="uid://cyhqenir2oprm" path="res://Resources/TITLE.tres" id="23_xe308"]
 [ext_resource type="PackedScene" uid="uid://d2fvf7rchgo0m" path="res://Assets/kenney_nature-kit/GLTF format/grass_large.glb" id="24_8m3t6"]
 [ext_resource type="Texture2D" uid="uid://ys2nti7bqf0a" path="res://Assets/kenney_characters/GLB format/Textures/texture-g.png" id="24_81klo"]
 [ext_resource type="Script" uid="uid://4m0nh3oimgfd" path="res://Scripts/camera_3d.gd" id="24_vm72l"]
@@ -31,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://d0axra1q4gunt" path="res://Assets/kenney_nature-kit/GLTF format/flower_yellowA.glb" id="28_d3cha"]
 [ext_resource type="PackedScene" uid="uid://cxxyo5w4llnxb" path="res://Assets/kenney_nature-kit/GLTF format/crops_wheatStageA.glb" id="29_i26dy"]
 [ext_resource type="PackedScene" uid="uid://s52jnor5gyl7" path="res://Assets/kenney_nature-kit/GLTF format/grass_leafsLarge.glb" id="30_lmoi6"]
+[ext_resource type="AudioStream" uid="uid://nl066lo385oh" path="res://Assets/kenney_ui-pack/Sounds/click-b.ogg" id="35_d3cha"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ese38"]
 sky_curve = 0.0430763
@@ -1368,8 +1372,21 @@ shadow_mesh = SubResource("ArrayMesh_lgwn8")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ese38"]
 size = Vector3(200, 1, 200)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7t8sx"]
-bg_color = Color(1, 1, 1, 0.654902)
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xe308"]
+blend_mode = 1
+light_mode = 2
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d3cha"]
+bg_color = Color(0.870588, 0.345098, 0.2, 0.411765)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i26dy"]
+bg_color = Color(0, 0, 0, 0.411765)
+
+[sub_resource type="SystemFont" id="SystemFont_xe308"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rfjv2"]
 albedo_texture = ExtResource("24_81klo")
@@ -6806,13 +6823,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -256.0
-offset_top = -216.5
-offset_right = 256.0
-offset_bottom = 216.5
+offset_left = -208.0
+offset_top = -67.0
+offset_right = 201.0
+offset_bottom = 284.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7t8sx")
+theme_override_styles/panel = ExtResource("21_oeip8")
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/Main Menu"]
 layout_mode = 1
@@ -6828,23 +6845,65 @@ theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Main Menu/MarginContainer"]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/separation = 20
 alignment = 1
 
 [node name="Play" type="Button" parent="UI/Main Menu/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("21_ese38")
 text = "Play"
 
 [node name="Settings" type="Button" parent="UI/Main Menu/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Settings"
+theme = ExtResource("21_ese38")
+text = "Credits "
 
 [node name="Quit" type="Button" parent="UI/Main Menu/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("21_ese38")
 text = "Quit"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Main Menu"]
+top_level = true
+material = SubResource("CanvasItemMaterial_xe308")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -363.5
+offset_top = -248.0
+offset_right = 363.5
+offset_bottom = -123.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="UI/Main Menu/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 1.5
+theme = ExtResource("23_xe308")
+theme_override_styles/normal = SubResource("StyleBoxFlat_d3cha")
+text = "  DUCKDUCKGO"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="UI/Main Menu/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("23_xe308")
+theme_override_styles/normal = SubResource("StyleBoxFlat_i26dy")
+text = " (OSE)  "
+vertical_alignment = 1
 
 [node name="Settings" type="Panel" parent="UI"]
 visible = false
@@ -6861,6 +6920,94 @@ offset_bottom = 218.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("21_oeip8")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Settings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Settings/MarginContainer"]
+layout_mode = 2
+
+[node name="3D and UI Assets" type="HBoxContainer" parent="UI/Settings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/VBoxContainer/3D and UI Assets"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("21_ese38")
+theme_override_font_sizes/font_size = 30
+text = "Every ASSET"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/VBoxContainer/3D and UI Assets"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("21_ese38")
+theme_override_font_sizes/font_size = 30
+text = "KENNEY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sounds" type="HBoxContainer" parent="UI/Settings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/VBoxContainer/Sounds"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("21_ese38")
+theme_override_font_sizes/font_size = 30
+text = "SOUNDS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/VBoxContainer/Sounds"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("21_ese38")
+theme_override_font_sizes/font_size = 30
+text = "pixabay"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Everything else" type="HBoxContainer" parent="UI/Settings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/VBoxContainer/Everything else"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("21_ese38")
+theme_override_font_sizes/font_size = 30
+text = "EVERYTHING ELSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/VBoxContainer/Everything else"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("21_ese38")
+theme_override_font_sizes/font_size = 30
+text = "ME :)"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Score" type="Panel" parent="UI"]
 visible = false
@@ -6868,8 +7015,8 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -110.0
-offset_right = 88.0
+offset_left = -150.0
+offset_right = 150.0
 offset_bottom = 40.0
 grow_horizontal = 2
 
@@ -6880,6 +7027,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("21_ese38")
 text = "Devices Captured: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -6890,7 +7038,7 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -130.0
+offset_left = -230.0
 offset_bottom = 40.0
 grow_horizontal = 0
 
@@ -6901,6 +7049,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("21_ese38")
 text = "Time Left: 300s"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -6908,8 +7057,10 @@ vertical_alignment = 1
 [node name="Pause" type="Button" parent="UI"]
 visible = false
 layout_mode = 0
-offset_right = 40.0
+offset_right = 56.0
 offset_bottom = 40.0
+theme = ExtResource("21_ese38")
+theme_override_fonts/font = SubResource("SystemFont_xe308")
 theme_override_font_sizes/font_size = 20
 text = "||"
 
@@ -6921,6 +7072,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = ExtResource("21_oeip8")
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/Game Over"]
 layout_mode = 1
@@ -6945,14 +7097,18 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+size_flags_stretch_ratio = 3.0
+theme = ExtResource("21_ese38")
 theme_override_font_sizes/font_size = 40
 text = "'DuckDuckGo'ers Captured:"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="DDGCapturedShower2" type="Label" parent="UI/Game Over/MarginContainer/VBoxContainer/DDGs"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme = ExtResource("21_ese38")
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -6965,14 +7121,18 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+size_flags_stretch_ratio = 3.0
+theme = ExtResource("21_ese38")
 theme_override_font_sizes/font_size = 40
 text = "Times Punched:"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CapturedShower2" type="Label" parent="UI/Game Over/MarginContainer/VBoxContainer/Captured"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme = ExtResource("21_ese38")
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -6985,14 +7145,18 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+size_flags_stretch_ratio = 3.0
+theme = ExtResource("21_ese38")
 theme_override_font_sizes/font_size = 40
 text = "Final Score: "
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ScoreShower2" type="Label" parent="UI/Game Over/MarginContainer/VBoxContainer/Score"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme = ExtResource("21_ese38")
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -7005,14 +7169,18 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+size_flags_stretch_ratio = 3.0
+theme = ExtResource("21_ese38")
 theme_override_font_sizes/font_size = 40
 text = "Final Rating: "
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RatingShower2" type="Label" parent="UI/Game Over/MarginContainer/VBoxContainer/Rating"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme = ExtResource("21_ese38")
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -7020,11 +7188,13 @@ vertical_alignment = 1
 [node name="Replay" type="Button" parent="UI/Game Over/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("21_ese38")
 text = "Main Menu"
 
 [node name="Quit" type="Button" parent="UI/Game Over/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("21_ese38")
 text = "Quit"
 
 [node name="BarStaff" type="Node3D" parent="."]
@@ -7504,6 +7674,13 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 38.5239, 0.301698, 9.17247)
 
 [node name="grass_leafsLarge2" parent="Plants/plants12" instance=ExtResource("30_lmoi6")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 37.5116, 0.301698, 12.3865)
+
+[node name="Audios" type="Node3D" parent="."]
+
+[node name="UI" type="AudioStreamPlayer" parent="Audios"]
+stream = ExtResource("35_d3cha")
+
+[node name="Point and Death" type="AudioStreamPlayer" parent="Audios"]
 
 [connection signal="count_increased" from="Police" to="UI" method="_on_police_count_increased"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

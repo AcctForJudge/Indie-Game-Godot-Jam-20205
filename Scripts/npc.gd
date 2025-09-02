@@ -1,6 +1,7 @@
 class_name NPC
 extends CharacterBody3D
 
+
 enum {IDLE, WALK, SPRINT, PUNCH}
 var state := WALK
 var interacting := false

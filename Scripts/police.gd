@@ -2,6 +2,7 @@ class_name Police
 extends CharacterBody3D
 
 signal count_increased
+signal caught_or_bad_device
 
 enum {IDLE, WALK, YES, NO}
 
@@ -106,6 +107,7 @@ func interact():
 			npc.get_parent().queue_free()
 		else:
 			label.text = bad_text
+			caught_or_bad_device.emit()
 			npc.get_parent().queue_free()
 			state = NO
 			anim = no_animations.pick_random()

@@ -1,0 +1,27 @@
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://w8r6gbijj113"]
+
+[ext_resource type="FontFile" uid="uid://818vq4nh3rnw" path="res://Assets/kenney_ui-pack/Font/Kenney Future.ttf" id="1_0abbe"]
+[ext_resource type="Texture2D" uid="uid://m4nmx1rh4uvb" path="res://Assets/kenney_ui-pack/Vector/Blue/button_rectangle_depth_gloss.svg" id="2_o2rm2"]
+[ext_resource type="Texture2D" uid="uid://bwoy7ebv46dr6" path="res://Assets/kenney_ui-pack/Vector/Blue/button_rectangle_depth_gradient.svg" id="3_7cyh1"]
+[ext_resource type="Texture2D" uid="uid://24jmkri4khfc" path="res://Assets/kenney_ui-pack/Vector/Blue/button_rectangle_depth_flat.svg" id="4_n3yln"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i26dy"]
+texture = ExtResource("2_o2rm2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lmoi6"]
+texture = ExtResource("3_7cyh1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6uxt2"]
+texture = ExtResource("4_n3yln")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7cyh1"]
+texture = ExtResource("2_o2rm2")
+
+[resource]
+Button/font_sizes/font_size = 30
+Button/fonts/font = ExtResource("1_0abbe")
+Button/styles/hover = SubResource("StyleBoxTexture_i26dy")
+Button/styles/normal = SubResource("StyleBoxTexture_lmoi6")
+Button/styles/pressed = SubResource("StyleBoxTexture_6uxt2")
+Label/fonts/font = ExtResource("1_0abbe")
+Label/styles/normal = SubResource("StyleBoxTexture_7cyh1")
